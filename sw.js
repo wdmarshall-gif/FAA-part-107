@@ -1,4 +1,4 @@
-const CACHE = 'part107-prep-v2';
+const CACHE = 'part107-prep-v3';
 const ROOT = new URL('./', self.location.href);
 const SHELL = ROOT.href;
 const ASSETS = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','maskable-512.png','charts/fig20.webp','charts/fig21.webp','charts/fig22.webp','charts/fig23.webp','charts/fig24.webp','charts/fig25.webp','charts/fig26.webp','charts/fig59.webp','charts/legend1.webp'].map(x=>new URL(x,ROOT).href);
@@ -8,7 +8,7 @@ self.addEventListener('install', event => {
     for (const url of ASSETS) {
       const response=await fetch(url,{cache:'reload',credentials:'same-origin',redirect:'error'});
       if(!response.ok || (url===SHELL && !(response.headers.get('content-type')||'').includes('text/html'))) throw new Error('Offline download failed');
-      if (url===SHELL && !(await response.clone().text()).includes('const BANK = ')) throw new Error('Not the trainer');
+      if (url===SHELL && !(await response.clone().text()).includes('const TUTORIALS = ')) throw new Error('Not the trainer');
       await cache.put(url,response);
     }
     await self.skipWaiting();
