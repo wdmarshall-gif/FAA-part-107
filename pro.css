@@ -131,3 +131,29 @@ button.jumpLink:hover{text-decoration:underline}
  .pro-page-head{gap:6px}
 }
 @media(max-width:380px){#study7 .config{grid-template-columns:1fr}.intro .row button{padding-inline:9px;font-size:13px}.intro h1{font-size:26px}.intro p{max-width:100%}.timer{font-size:18px}}
+/* Keep side-by-side sections aligned. Give compact screens room for longer labels. */
+.twins>.unit+.unit{margin-top:0}
+#study7 .config{display:grid}
+#study7 .field{min-width:0}
+.course7 .unitTitle{line-height:1.35}
+.course7 .intro button:focus-visible{outline-color:white;outline-offset:3px}
+#navPanel{scroll-margin-top:110px}
+@media(min-width:761px){
+ #navPanel{max-height:calc(100dvh - 32px);overflow:auto}
+ .twins>.unit .group button{min-height:78px}
+}
+@media(max-width:760px){
+ #study7 select{font-size:16px}
+ #navPanel .navgrid{grid-template-columns:repeat(auto-fill,minmax(37px,1fr))}
+ #navPanel .navgrid button{max-width:74px}
+ .topline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #clockLabel{max-width:117px;font-size:12px;line-height:1.25}
+ .topline button.jumpLink{text-align:left;line-height:1.3}
+ .intro .row{flex-wrap:wrap}
+ .intro h1{font-size:clamp(26px,7.2vw,32px)}
+ .task .glyph,.ordinal{width:36px;height:36px}
+}
+@media(max-width:360px){
+ .runway button.readout span{padding-inline:4px}
+ #navPanel .navgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
