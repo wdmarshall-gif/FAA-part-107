@@ -1,13 +1,23 @@
-# FAA Part 107 Exam Prep
+# Remote Pilot Prep — FAA Part 107 Study Course
 
-Independent offline-capable exam preparation course. Includes 550 questions (420 general-practice questions and two disjoint 65-item reserved mock exams), 109 searchable lessons with question-to-lesson links, 50 authentic FAA chart-based practice questions, 10 interactive chart-location drills using the historical 2018 testing supplement, 12 METAR/TAF decoding drills, quick references, common exam traps, first-attempt confidence ratings, spaced review and readiness tracking. Mock format: 65 items, 60 scored, 120 minutes. The practice readiness indicator is not a guaranteed FAA result. Original FAA public sample concepts are adapted, not a copy of confidential live exam questions. Historical charts are for study only, not navigation.
+Free, independent, offline-capable preparation for the FAA Remote Pilot knowledge test. Version 6.0 contains 578 questions (448 regular questions and two disjoint 65-item reserved mock exams), 116 lessons linked to questions, 17 ACS task groups, a balanced 25-question diagnostic, guided study plans, smart review, confidence, 72 glossary terms, notes and bookmarks, chart & weather drills, interactive airspace and traffic trainers, weather diagrams and seven multi-step mission scenarios, quick reference sheets, a four-function practice calculator, and user-controlled progress export/import.
 
-## Hosting
+The course is not an official FAA product and is not a guarantee of passage. Questions use original scenarios and adapted public sample concepts, not confidential test material. Historical charts and illustrative diagrams are for test practice, not navigation. The 2025 PSI bulletin specifies 60 scored and five validation items, 120 minutes, and a 70% passing score; the app follows that published format. Sources and task-level curriculum mapping were reviewed December 16, 2026; structural and selected numerical/content checks were completed. Independent instructor verification of every item remains recommended.
 
-Enable GitHub Pages in Settings → Pages. Choose **Deploy from a branch**, then `main` and `/ (root)`.
+## Hosting and offline use
 
-On iPhone: open the published site in Safari, choose Share → Add to Home Screen, enable Open as Web App, and open the app online once until it says Offline practice ready. Existing app installations can receive updates by closing and reopening while online.
+GitHub Pages deploys from `main` and `/ (root)`. On iPhone, open the published URL in Safari, use Share → Add to Home Screen, and open the installed app online once until offline practice is ready. Subsequent updates are downloaded by the service worker; close and reopen while online if the prior version persists.
 
-Study history and tutorial progress are stored separately in localStorage on each device/browser. No shared database or login is required. Existing progress is retained; first-attempt readiness data starts accumulating with this version.
+## Privacy
 
-Chart source: [FAA-CT-8080-2H (2018)](https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf).
+All study history, settings, notes and lesson progress remain in browser localStorage. No accounts, advertising, in-app analytics or remote score storage. Backup files can contain private notes, so store them privately; transferring data is manual. GitHub Pages and external FAA, PSI and GitHub links have their own privacy practices. Correction drafts remain local until the user opens a public GitHub issue.
+
+## Sources
+
+- [FAA Remote Pilot ACS](https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf)
+- [Current 14 CFR Part 107](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107)
+- [PSI UAG applicant bulletin](https://media.psiexams.com/faa/UAG_Information_Bulletin.pdf)
+- [FAA testing supplement](https://www.faa.gov/training_testing/testing/supplements)
+- [FAA Chart User's Guide](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/)
+
+Report corrections using the app's review screen or the public GitHub Issues page.
