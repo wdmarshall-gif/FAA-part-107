@@ -1,6 +1,6 @@
 # FAA Part 107 Exam Prep
 
-Independent study trainer with 245 practice questions, including 50 authentic sectional-chart exercises using the 2018 FAA-CT-8080-2H testing supplement. Timed mock exams, zoomable FAA chart excerpts and legend, 83 concise study tutorials across all five knowledge areas with recall questions, and offline PWA support. This is not an official FAA product. Historical figures are for study only, not navigation.
+Independent study trainer with 245 practice questions, including 50 authentic sectional-chart exercises using the 2018 FAA-CT-8080-2H testing supplement. Timed mock exams, zoomable FAA chart excerpts and legend, 109 concise study course lessons across all five knowledge areas, with 245/245 practice questions linked to targeted lessons, searchable concepts, lesson-level practice and recall questions, and offline PWA support. This is not an official FAA product. Historical figures are for study only, not navigation.
 
 ## Hosting
 
