@@ -1,7 +1,7 @@
-const CACHE = 'part107-prep-v1';
+const CACHE = 'part107-prep-v2';
 const ROOT = new URL('./', self.location.href);
 const SHELL = ROOT.href;
-const ASSETS = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','maskable-512.png'].map(x=>new URL(x,ROOT).href);
+const ASSETS = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','maskable-512.png','charts/fig20.webp','charts/fig21.webp','charts/fig22.webp','charts/fig23.webp','charts/fig24.webp','charts/fig25.webp','charts/fig26.webp','charts/fig59.webp','charts/legend1.webp'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
