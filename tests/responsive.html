@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8">
+<title>Remote Pilot Prep · Responsive layout check</title>
+<style>
+body{margin:0;background:#e4eaee;color:#14384a;font:15px/1.4 system-ui,sans-serif}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 15px}
+iframe{margin:0 12px 12px;display:block;border:1px solid #899ba5;background:#fff}
+select{padding:7px;font-size:16px}
+</style></head><body>
+<header><label>Preview size <select><option>375 × 812</option><option>320 × 640</option><option>390 × 844</option><option>768 × 1024</option><option>1100 × 800</option></select></label><span>Uses the current browser’s study data.</span></header>
+<iframe title="Course layout preview" src="../" width="375" height="812"></iframe>
+<script>
+const form=document.querySelector('select'),preview=document.querySelector('iframe');
+form.onchange=()=>{const [w,h]=form.value.split(' × ');preview.width=w;preview.height=h};
+form.onchange();
+</script></body></html>

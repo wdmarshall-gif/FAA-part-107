@@ -1,5 +1,5 @@
 /* Remote Pilot Prep · professional course tools. All study data stays on-device. */
-const PRO_VERSION='7.1';
+const PRO_VERSION='8.0';
 const PRO_DATE='December 17, 2026';
 const PRO_ISSUES='https://github.com/wdmarshall-gif/FAA-part-107/issues/new';
 function pro(){if(!state.pro||typeof state.pro!=='object')state.pro={};const x=state.pro;x.bookmarks=x.bookmarks||{};x.lessonBookmarks=x.lessonBookmarks||{};x.notes=x.notes||{};x.lessonNotes=x.lessonNotes||{};x.reports=Array.isArray(x.reports)?x.reports:[];x.settings=x.settings||{theme:'system',font:'normal'};x.plan=x.plan||{};return x}
@@ -12,7 +12,7 @@ function pageTop(title,back='Home',route='home'){return `<div class="pro-page-he
 function proTile(page,title,desc){return `<button class="tooltile" data-pro="${page}"><strong>${esc(title)}</strong><span>${esc(desc)}</span><span class="tilearrow" aria-hidden="true">›</span></button>`}
 function bindPro(root=app){root.querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>proNavigate(b.dataset.pro));root.querySelectorAll('[data-pro-lesson]').forEach(b=>b.onclick=()=>{let [d,p]=b.dataset.proLesson.split(':').map(Number);openProLesson(d,p,screen)})}
 let proReturn=null;
-function proNavigate(page){proReturn=null;const pages={plan:showPlan,orientation:showOrientation,diagnostic:showDiagnostic,library:showSaved,settings:showSettings,glossary:showGlossary,standards:showStandards,explorer:showExplorer,symbols:showSymbols,traffic:showTraffic,weatherVisual:showWeatherVisual,scenarios:showScenarios,report:showReports,about:showAbout};if(pages[page])pages[page]();else navigate(page)}
+function proNavigate(page){proReturn=null;const pages={pilot:showPilot,night:showNight,recurrent:showRecurrent,plan:showPlan,orientation:showOrientation,diagnostic:showDiagnostic,library:showSaved,settings:showSettings,glossary:showGlossary,standards:showStandards,explorer:showExplorer,symbols:showSymbols,traffic:showTraffic,weatherVisual:showWeatherVisual,scenarios:showScenarios,report:showReports,about:showAbout};if(pages[page])pages[page]();else navigate(page)}
 function openProLesson(d,p,from){proReturn=from; tutorialBack=null;showTutorialCard(d,p)}
 function proBackFromLesson(){const dest=proReturn;proReturn=null;const routes={proPlan:showPlan,proStandards:showStandards,proSaved:showSaved,proGlossary:showGlossary,proExplorer:showExplorer,proSymbols:showSymbols,proTraffic:showTraffic,proWeather:showWeatherVisual,proScenario:showMission,proDiagnostic:showDiagnostic,results:showResults,progress:showProgress,home:showHome};(routes[dest]||showTutorialHome)()}
 function lessonStats(key){const [d,p]=key.split(':').map(Number);const ids=TUTORIALS[d]?.cards[p]?.practiceIds||[];const first=ids.map(id=>state.stats[id]).filter(s=>s&&typeof s.lastFirst==='boolean');return {n:first.length,k:first.filter(s=>s.lastFirst).length,miss:first.filter(s=>!s.lastFirst||s.confidence==='guess'||s.confidence==='unsure').length}}
@@ -28,7 +28,7 @@ finish=function(){if(session?.kind!=='diagnostic')return baseFinish();if(session
 const baseSubmit=showSubmit;
 showSubmit=function(){if(session?.kind!=='diagnostic')return baseSubmit();screen='submit';const answered=session.items.filter(i=>i.answer!==null).length;app.innerHTML=`<section class="card"><h1>Submit diagnostic?</h1><p>${answered}/${session.items.length} answered. Unanswered questions count as incorrect. You’ll see the result by topic and matching lessons.</p><div class="row"><button id="diagReturn">Return to questions</button><button class="primary" id="diagSubmit">Submit diagnostic</button></div></section>`+footer();$('diagReturn').onclick=()=>showQuestion();$('diagSubmit').onclick=finish;goTop()};
 const baseResults=showResults;
-showResults=function(){if(session?.kind==='diagnostic'&&session.done){screen='results';const s=session,r=scoring(s),areas=CAT.map(c=>{const qs=s.items.filter(i=>byId[i.id].cat===c);return {n:qs.length,k:qs.filter(i=>i.answer===0).length}});app.innerHTML=`<section class="card homehero"><p class="eyebrow">Baseline assessment</p><h1>Diagnostic results</h1><div class="score">${fmtPct(r.correct,r.total)}</div><p>${r.correct}/${r.total} correct · ${fmt(elapsed(s))} elapsed. This is a balanced assessment, not the weighted real-exam score.</p><button class="primary" id="diagReview">Review answers</button></section><section class="card" style="margin-top:14px"><h2>Knowledge areas</h2>${areas.map((x,i)=>`<div class="barrow"><strong>${esc(CAT[i])}</strong><div class="progress"><div style="width:${x.k/x.n*100}%"></div></div><span>${x.k}/${x.n}</span></div>`).join('')}</section><section class="card" style="margin-top:14px"><h2>Recommended lessons</h2>${lessonSuggestions(5)}<button data-pro="plan" class="primary wide" style="margin-top:12px">Create study plan</button></section>`+footer();$('diagReview').onclick=()=>jump(0);bindPro();goTop();return}baseResults();if(session?.done){app.querySelector('.footer')?.insertAdjacentHTML('beforebegin',`<section class="card" style="margin-top:14px"><h2>Recommended next steps</h2>${lessonSuggestions(3)}<button data-pro="plan" class="wide" style="margin-top:10px">View study plan</button></section>`);bindPro()}};
+showResults=function(){if(session?.kind==='recurrent'&&session.done)return recurrentResults();if(session?.kind==='diagnostic'&&session.done){screen='results';const s=session,r=scoring(s),areas=CAT.map(c=>{const qs=s.items.filter(i=>byId[i.id].cat===c);return {n:qs.length,k:qs.filter(i=>i.answer===0).length}});app.innerHTML=`<section class="card homehero"><p class="eyebrow">Baseline assessment</p><h1>Diagnostic results</h1><div class="score">${fmtPct(r.correct,r.total)}</div><p>${r.correct}/${r.total} correct · ${fmt(elapsed(s))} elapsed. This is a balanced assessment, not the weighted real-exam score.</p><button class="primary" id="diagReview">Review answers</button></section><section class="card" style="margin-top:14px"><h2>Knowledge areas</h2>${areas.map((x,i)=>`<div class="barrow"><strong>${esc(CAT[i])}</strong><div class="progress"><div style="width:${x.k/x.n*100}%"></div></div><span>${x.k}/${x.n}</span></div>`).join('')}</section><section class="card" style="margin-top:14px"><h2>Recommended lessons</h2>${lessonSuggestions(5)}<button data-pro="plan" class="primary wide" style="margin-top:12px">Create study plan</button></section>`+footer();$('diagReview').onclick=()=>jump(0);bindPro();goTop();return}baseResults();if(session?.done){app.querySelector('.footer')?.insertAdjacentHTML('beforebegin',`<section class="card" style="margin-top:14px"><h2>Recommended next steps</h2>${lessonSuggestions(3)}<button data-pro="plan" class="wide" style="margin-top:10px">View study plan</button></section>`);bindPro()}};
 function questionLevel(q){if(q.fig||q.id>=401&&q.q.match(/\b(ft|lbs?|moment|runway|MSL|METAR|AGL|knots)\b/i))return 'technical';if(/^(what is|which (statement|term|airspace|symbol|category)|how many|how long|who (is|has|may|must)|what does)/i.test(q.q)&&q.q.length<115)return 'foundation';return 'application'}
 const LEVELS={foundation:'Foundations',application:'Applied scenarios',technical:'Charts & calculations'};
 const basePool=poolFor;
@@ -45,9 +45,9 @@ showTutorialCard=function(d,p){baseCard(d,p);if(screen!=='tutorialCard')return;c
 function showSaved(){screen='proSaved';const x=pro(),qids=[...new Set([...Object.keys(x.bookmarks),...Object.keys(x.notes)])].map(Number).filter(id=>byId[id]),ls=[...new Set([...Object.keys(x.lessonBookmarks),...Object.keys(x.lessonNotes)])].filter(k=>{const[d,p]=k.split(':').map(Number);return TUTORIALS[d]?.cards[p]});app.innerHTML=pageTop('Saved & notes','Learn','learn')+`<div class="stack"><section class="card"><h2>Saved questions</h2><p class="muted">${qids.length} bookmarked or annotated questions. Reserved questions can be reviewed after the exam that exposed them, but are excluded from regular practice.</p><button class="primary wide" id="startSaved" ${qids.some(id=>!byId[id].reserve)?'':'disabled'}>Practice saved questions</button><div class="pro-list">${qids.length?qids.map(id=>`<article class="pro-saved-item"><strong>#${id} · ${esc(byId[id].q)}</strong>${x.notes[id]?`<p class="pro-note">${esc(x.notes[id])}</p>`:''}<div class="row">${!byId[id].reserve?`<button data-practice-one="${id}">Practice</button>`:''}<button data-remove-q="${id}">Remove saved item</button></div></article>`).join(''):'<p class="muted">Bookmark a question or add a note while studying or reviewing answers.</p>'}</div></section><section class="card"><h2>Saved lessons</h2><div class="pro-list">${ls.length?ls.map(k=>{const[d,p]=k.split(':').map(Number);return `<article class="pro-saved-item"><strong>${esc(TUTORIALS[d].cards[p].title)}</strong>${x.lessonNotes[k]?`<p class="pro-note">${esc(x.lessonNotes[k])}</p>`:''}<div class="row"><button data-pro-lesson="${k}">Open lesson</button><button data-remove-lesson="${k}">Remove saved item</button></div></article>`}).join(''):'<p class="muted">Bookmark a course lesson or add a note to see it here.</p>'}</div></section></div>`+footer();$('startSaved').onclick=()=>startCustom(qids,'Saved questions');app.querySelectorAll('[data-practice-one]').forEach(b=>b.onclick=()=>startCustom([+b.dataset.practiceOne],'Saved question'));app.querySelectorAll('[data-remove-q]').forEach(b=>b.onclick=()=>{if(confirm('Remove this bookmark and its personal note?')){delete x.bookmarks[b.dataset.removeQ];delete x.notes[b.dataset.removeQ];proSave();showSaved()}});app.querySelectorAll('[data-remove-lesson]').forEach(b=>b.onclick=()=>{if(confirm('Remove this lesson bookmark and note?')){delete x.lessonBookmarks[b.dataset.removeLesson];delete x.lessonNotes[b.dataset.removeLesson];proSave();showSaved()}});bindPro();goTop()}
 // FAA ACS task-level curriculum index: a course navigation map, not an FAA-issued grading record.
 const STANDARDS=[
- ['UA.I.A','General requirements',['0:0','0:17','0:24']],
- ['UA.I.B','Operating rules',['0:2','0:3','0:5','0:6','0:7','0:8','0:9','0:13','0:15','0:16','0:18','0:26','4:1']],
- ['UA.I.C','Remote pilot certification',['0:1','0:23','0:24']],
+ ['UA.I.A','General requirements',['0:0','0:17','0:24','0:33']],
+ ['UA.I.B','Operating rules',['0:2','0:3','0:5','0:6','0:7','0:8','0:9','0:13','0:15','0:16','0:18','0:26','4:1','4:26','4:27']],
+ ['UA.I.C','Remote pilot certification',['0:1','0:23','0:24','0:31','0:32']],
  ['UA.I.D','Waivers',['0:14','1:10']],
  ['UA.I.E','Operations over people',['0:10','0:11','0:12','0:19','0:20','0:21','0:22','0:28','0:29','0:30']],
  ['UA.I.F','Remote identification',['0:4','0:25']],
@@ -58,9 +58,9 @@ const STANDARDS=[
  ['UA.IV.A','Loading and performance',Array.from({length:15},(_,i)=>'3:'+i)],
  ['UA.V.A','Radio communications',['1:21','4:5','4:16']],
  ['UA.V.B','Airport operations',['1:11','1:12','1:26','4:2','4:3','4:4','4:16','4:17','4:22','4:23']],
- ['UA.V.C','Emergency procedures',['0:16','0:17','0:27','3:10','4:6','4:7','4:19','4:20','4:21','4:25']],
- ['UA.V.D','Aeronautical decision-making',['0:27','4:0','4:8','4:9','4:10','4:11','4:14','4:15']],
- ['UA.V.E','Physiology',['0:18','4:9','4:13','4:18','4:20','4:24']],
+ ['UA.V.C','Emergency procedures',['0:16','0:17','0:27','3:10','4:6','4:7','4:19','4:20','4:21','4:25','4:29']],
+ ['UA.V.D','Aeronautical decision-making',['0:27','4:0','4:8','4:9','4:10','4:11','4:14','4:15','0:34']],
+ ['UA.V.E','Physiology',['0:18','4:9','4:13','4:18','4:20','4:24','4:28']],
  ['UA.V.F','Maintenance and inspection',['4:1','4:12','4:15','3:10','3:13']]
 ];
 function standardsFor(q){const keys=QUESTION_LESSONS[q.id]||[];return STANDARDS.filter(t=>t[2].some(k=>keys.includes(k))).map(t=>t[0])}
@@ -249,9 +249,10 @@ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 function boundedNumber(v,max=1e12){return Number.isFinite(v)&&v>=0&&v<=max}
 function validLesson(k){const [d,p]=String(k).split(':').map(Number);return /^\d+:\d+$/.test(k)&&!!TUTORIALS[d]?.cards[p]}
 function validateBackup(raw){if(!obj(raw)||raw.format!=='remote-pilot-prep-backup'||raw.schema!==1||!obj(raw.questionState)||!obj(raw.questionState.stats)||!Array.isArray(raw.history)||!obj(raw.tutorial))throw Error('Not a recognized Part 107 backup file.');const st=raw.questionState,stats={};for(const [id,x] of Object.entries(st.stats)){if(!byId[id]||!obj(x)||!boundedNumber(x.attempts,1e7)||!boundedNumber(x.correct,1e7)||x.correct>x.attempts||typeof x.last!=='boolean')throw Error('This backup contains invalid question statistics.');const y={attempts:x.attempts,correct:x.correct,last:x.last};for(const k of ['firstAttempts','firstCorrect','streak'])if(boundedNumber(x[k],1e7))y[k]=x[k];for(const k of ['lastFirstAt','due'])if(boundedNumber(x[k],1e14))y[k]=x[k];for(const k of ['lastFirst','lastValidation'])if(typeof x[k]==='boolean')y[k]=x[k];if(['unknown','guess','unsure','sure'].includes(x.confidence))y.confidence=x.confidence;stats[id]=y}
- const history=raw.history.slice(0,40).map(h=>{if(!obj(h)||!['study','exam','diagnostic'].includes(h.mode)||!boundedNumber(h.date,1e14)||!boundedNumber(h.seconds,31536000)||!boundedNumber(h.correct,1e4)||!boundedNumber(h.total,1e4)||h.total===0||h.correct>h.total)throw Error('Invalid session history in backup.');return {mode:h.mode,date:h.date,seconds:h.seconds,correct:h.correct,total:h.total,freshSet:[1,2].includes(h.freshSet)?h.freshSet:null,freshNew:h.freshNew===true}});
+ const history=raw.history.slice(0,40).map(h=>{if(!obj(h)||!['study','exam','diagnostic','recurrent'].includes(h.mode)||!boundedNumber(h.date,1e14)||!boundedNumber(h.seconds,31536000)||!boundedNumber(h.correct,1e4)||!boundedNumber(h.total,1e4)||h.total===0||h.correct>h.total)throw Error('Invalid session history in backup.');return {mode:h.mode,date:h.date,seconds:h.seconds,correct:h.correct,total:h.total,freshSet:[1,2].includes(h.freshSet)?h.freshSet:null,freshNew:h.freshNew===true}});
  const tutorial={learned:{},positions:{}};if(!obj(raw.tutorial.learned)||!obj(raw.tutorial.positions))throw Error('Invalid tutorial progress.');for(const [key,v] of Object.entries(raw.tutorial.learned))if(validLesson(key)&&typeof v==='boolean')tutorial.learned[key]=v;for(const [d,p] of Object.entries(raw.tutorial.positions))if(Number.isInteger(p)&&TUTORIALS[d]?.cards[p])tutorial.positions[d]=p;
  const sx=obj(st.pro)?st.pro:{},x={bookmarks:{},lessonBookmarks:{},notes:{},lessonNotes:{},reports:[],settings:{theme:'system',font:'normal'},plan:{}};for(const [prop,valid] of [['bookmarks',k=>!!byId[k]],['lessonBookmarks',validLesson],['notes',k=>!!byId[k]],['lessonNotes',validLesson]]){if(obj(sx[prop]))for(const [k,v] of Object.entries(sx[prop]))if(valid(k)){if(prop.toLowerCase().includes('notes')){if(typeof v==='string'&&v.length<=2000)x[prop][k]=v}else if(v===true)x[prop][k]=true}}
+ x.pilot=validatePilot(sx.pilot);
  if(obj(sx.settings)){if(['system','light','dark'].includes(sx.settings.theme))x.settings.theme=sx.settings.theme;if(['normal','large','xlarge'].includes(sx.settings.font))x.settings.font=sx.settings.font}
  if(obj(sx.plan)&&(!sx.plan.date||/^\d{4}-\d\d-\d\d$/.test(sx.plan.date))&&[10,15,20,25,30,45,60,90,120].includes(sx.plan.minutes))x.plan={date:sx.plan.date||'',minutes:sx.plan.minutes};x.onboarded=sx.onboarded===true;
  if(Array.isArray(sx.reports))x.reports=sx.reports.slice(0,30).filter(r=>obj(r)&&byId[r.qid]&&typeof r.body==='string'&&r.body.length<=1500&&typeof r.type==='string'&&r.type.length<=60&&boundedNumber(r.date,1e14)).map(r=>({qid:r.qid,type:r.type,body:r.body,date:r.date}));
@@ -260,11 +261,12 @@ function validateBackup(raw){if(!obj(raw)||raw.format!=='remote-pilot-prep-backu
  const drills={};if(obj(st.drills))for(const [key,v] of Object.entries(st.drills))if(/^(c|w|traffic|visualwx)\d{1,3}$/.test(key)&&obj(v)&&v.attempted===true)drills[key]={attempted:true,first:v.first===true,last:v.last===true};
  let sess=null;if(raw.session!=null){const r=raw.session;if(!obj(r)||!['study','exam'].includes(r.mode)||typeof r.kind!=='string'||r.kind.length>150||!Array.isArray(r.items)||r.items.length<1||r.items.length>BANK.length||!Number.isInteger(r.pos)||r.pos<0||r.pos>=r.items.length||!boundedNumber(r.start,1e14)||!(r.end===null||boundedNumber(r.end,1e14))||typeof r.done!=='boolean')throw Error('Invalid active session.');const itemIds=new Set();const items=r.items.map(i=>{if(!obj(i)||!byId[i.id]||itemIds.has(i.id)||!Array.isArray(i.order)||String([...i.order].sort())!=='0,1,2'||![null,0,1,2].includes(i.answer)||![null,0,1,2].includes(i.checked)||![null,0,1,2].includes(i.first))throw Error('Invalid or repeated item in active session.');itemIds.add(i.id);return {...item(byId[i.id],i.valid===true),id:i.id,valid:i.valid===true,order:i.order,answer:i.answer,checked:i.checked,first:i.first,flag:i.flag===true,confidence:['guess','unsure','sure'].includes(i.confidence)?i.confidence:null}});sess={mode:r.mode,kind:r.kind,items,pos:r.pos,start:r.start,end:r.end,done:r.done,freshSet:[1,2].includes(r.freshSet)?r.freshSet:null,freshNew:r.freshNew===true}}
  return {state:{stats,pro:x,freshUsed:[...new Set((Array.isArray(st.freshUsed)?st.freshUsed:[]).filter(n=>[1,2].includes(n)))],drills},history,tutorial,session:sess}}
-function restoreBackup(text){if(typeof text!=='string'||text.length>3000000)throw Error('Backup is too large.');const restored=validateBackup(JSON.parse(text));if(!confirm('Replace this device’s current study data with the backup? Export your current data first if you want to keep it.'))return false;state=restored.state;hist=restored.history;session=restored.session;tutorialState=restored.tutorial;save();saveTutorial();applyAppearance();showProgress();return true}
-function showSettings(){screen='proSettings';const x=pro(),s=x.settings;app.innerHTML=pageTop('Settings','Progress','progress')+`<div class="stack"><section class="card"><h2>Appearance & accessibility</h2><label class="field">Theme<select id="themeSelect">${['system','light','dark'].map(k=>`<option value="${k}" ${s.theme===k?'selected':''}>${k[0].toUpperCase()+k.slice(1)}</option>`).join('')}</select></label><label class="field" style="margin-top:12px">Text size<select id="fontSelect">${[['normal','Standard'],['large','Large'],['xlarge','Extra large']].map(([k,v])=>`<option value="${k}" ${s.font===k?'selected':''}>${v}</option>`).join('')}</select></label><p class="small muted" style="margin:12px 0 0">Uses large touch targets, keyboard navigation, visible focus indicators, and color plus text for answer feedback. Historical charts remain in their original colors.</p></section><section class="card"><h2>Backup & transfer progress</h2><p>Export your scores, session, learned lessons, bookmarks, notes, settings and review schedule into one file. Store it privately; importing a backup replaces this device’s saved progress.</p><div class="row"><button class="primary" id="exportBackup">Export backup file</button><button id="copyBackup">Copy backup text</button></div><label class="field" style="margin-top:16px">Import backup file<input type="file" id="backupFile" accept=".json,application/json"></label><details style="margin-top:12px"><summary>Or paste backup text</summary><textarea id="backupPaste" rows="5" placeholder="Paste a previously exported backup"></textarea><button id="restoreText">Restore from text</button></details><p id="backupStatus" class="small muted" role="status"></p></section><section class="card"><h2>Help and information</h2><div class="toolgrid">${proTile('report','Report an issue','Save a draft or open public feedback')}${proTile('about','About & privacy','Source review and release notes')}${proTile('orientation','How to use the course','A guided starting point')}${proTile('resources','FAA resources','Official documents and figures')}</div></section></div>`+footer();$('themeSelect').onchange=e=>{s.theme=e.target.value;proSave();applyAppearance()};$('fontSelect').onchange=e=>{s.font=e.target.value;proSave();applyAppearance()};$('exportBackup').onclick=downloadBackup;$('copyBackup').onclick=async()=>{try{await navigator.clipboard.writeText(backupText());$('backupStatus').textContent='Backup copied. Store it somewhere private.'}catch(e){$('backupStatus').textContent='Clipboard access unavailable. Use Export backup file instead.'}};$('backupFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>3000000)throw Error('Backup file is too large.');restoreBackup(await file.text())}catch(err){$('backupStatus').textContent='Import failed: '+err.message;e.target.value=''}};$('restoreText').onclick=()=>{try{restoreBackup($('backupPaste').value)}catch(err){$('backupStatus').textContent='Import failed: '+err.message}};bindPro();goTop()}
-function showAbout(){screen='proAbout';app.innerHTML=pageTop('About & source review','Settings','settings')+`<div class="stack"><section class="card"><div class="row"><img src="./icon-192.png" alt="Remote Pilot Prep icon" width="56" height="56" style="border-radius:12px"><div><h2 style="margin:0">Remote Pilot Prep</h2><p class="small muted" style="margin:0">Independent Part 107 study course · v${PRO_VERSION}</p></div></div><p style="margin-top:14px">Free independent preparation. Not affiliated with or endorsed by the FAA, PSI, or an aircraft manufacturer. No pass guarantee. Questions use independently authored scenarios and adapted public sample concepts, not confidential test material.</p><p>Historical charts and simplified diagrams are for study only, not navigation or operational authorization.</p></section><section class="card"><h2>Source review</h2><p>Reference index reviewed ${PRO_DATE}. The bank has been mechanically checked for valid lesson and figure links, distinct answer choices and duplicate question text. An AI-assisted review covered all ${BANK.length} questions, choices and explanations, ${tutorialTotal} lessons, visual drills, scenarios, glossary and quick references. Independent instructor verification is still pending. <a href="https://github.com/wdmarshall-gif/FAA-part-107/blob/main/REVIEW.md" target="_blank" rel="noopener">See the item review log</a>.</p><p>Practice → Study → Commonly missed topics combines instructor reports with the <a href="https://www.faa.gov/data_research/aviation_data_statistics/test_statistics/frequently_missed_acs_codes_fy_2025_2q.pdf" target="_blank" rel="noopener">FAA report for July 2024 to June 2025</a>. Its UAG entry is Declaration of Compliance (UA.I.E.K13). The other topics are practice recommendations.</p><ul class="resource"><li><a href="${links.acs}" target="_blank" rel="noopener">FAA Remote Pilot ACS (FAA-S-ACS-10B)</a> · curriculum task groups.</li><li><a href="${links.psi}" target="_blank" rel="noopener">PSI UAG bulletin (effective September 29, 2025)</a> · test specifications and current study weighting.</li><li><a href="${links.matrix}" target="_blank" rel="noopener">FAA knowledge testing matrix</a> · 60 scored, 120 minutes, passing score 70%.</li><li><a href="${links.part107}" target="_blank" rel="noopener">Current 14 CFR Part 107</a> · regulations.</li><li><a href="${links.people}" target="_blank" rel="noopener">FAA operations over people</a> · overflight categories.</li><li><a href="${links.rid}" target="_blank" rel="noopener">FAA Remote ID</a> · requirements.</li><li><a href="${links.charts}" target="_blank" rel="noopener">FAA Chart User’s Guide</a> and <a href="${links.supp}" target="_blank" rel="noopener">testing supplement</a> · chart study.</li><li><a href="${links.aim}" target="_blank" rel="noopener">Aeronautical Information Manual</a> and <a href="${links.phak}" target="_blank" rel="noopener">Pilot’s Handbook of Aeronautical Knowledge</a> · aviation concepts.</li></ul><button data-pro="standards" class="wide">View curriculum mapping</button></section><section class="card"><h2>Test-day checklist</h2><ol><li>Use IACRA to obtain an FAA Tracking Number before scheduling.</li><li>Schedule the UAG knowledge test through PSI, and verify the current identification/address requirements and testing-center instructions.</li><li>Complete timed mocks without looking up answers. Review the concepts you miss rather than memorizing letters.</li><li>After passing, follow the FAA application steps for issuance of your remote pilot certificate.</li></ol><p><a href="https://iacra.faa.gov/" target="_blank" rel="noopener">IACRA</a> · <a href="https://faa.psiexams.com/" target="_blank" rel="noopener">PSI exam scheduling</a> · <a href="https://www.faa.gov/uas/commercial_operators" target="_blank" rel="noopener">FAA certification steps</a></p></section><section class="card"><h2>Privacy</h2><p>There is no account, shared score database, or in-app analytics tracking. Your scores, study plan, notes, bookmarks and reports stay in browser storage on this device. The site is publicly hosted on GitHub Pages; its host may process standard web request data. External FAA/PSI/GitHub links follow their own privacy practices. Export backups privately; opening a public GitHub issue can share its contents.</p><p>Clearing website data, removing a web app or changing devices may remove or isolate your progress. Back up your progress before clearing data.</p></section><section class="card"><h2>Release history</h2><div class="pro-list"><article class="pro-saved-item"><strong>7.0 · ${PRO_DATE}</strong><p>Question and lesson review, chart and diagram corrections, 46 public sample topics, direct lesson navigation and a simpler study dashboard.</p></article><article class="pro-saved-item"><strong>6.0 · December 16, 2026</strong><p>Guided study plans, diagnostic, bookmarks and notes, course index, source audit, additional lessons and questions, visual trainers, backup, accessible appearance settings and feedback drafts.</p></article><article class="pro-saved-item"><strong>5.0 · December 2026</strong><p>550-question bank, two reserved mock exams, spaced review, confidence tracking, chart and weather drills, quick references, mobile navigation.</p></article><article class="pro-saved-item"><strong>4.0 and earlier</strong><p>Initial offline practice exam, historical FAA charts, linked tutorial course and recall cards.</p></article></div></section></div>`+footer();bindPro();goTop()}
+function restoreBackup(text){if(typeof text!=='string'||text.length>3000000)throw Error('Backup is too large.');const restored=validateBackup(JSON.parse(text));if(!confirm('Replace this device’s current study data and pilot records with the backup? Export your current data first if you want to keep it.'))return false;state=restored.state;hist=restored.history;session=restored.session;tutorialState=restored.tutorial;save();saveTutorial();applyAppearance();showProgress();return true}
+function showSettings(){screen='proSettings';const x=pro(),s=x.settings;app.innerHTML=pageTop('Settings','Progress','progress')+`<div class="stack"><section class="card"><h2>Appearance & accessibility</h2><label class="field">Theme<select id="themeSelect">${['system','light','dark'].map(k=>`<option value="${k}" ${s.theme===k?'selected':''}>${k[0].toUpperCase()+k.slice(1)}</option>`).join('')}</select></label><label class="field" style="margin-top:12px">Text size<select id="fontSelect">${[['normal','Standard'],['large','Large'],['xlarge','Extra large']].map(([k,v])=>`<option value="${k}" ${s.font===k?'selected':''}>${v}</option>`).join('')}</select></label><p class="small muted" style="margin:12px 0 0">Uses large touch targets, keyboard navigation, visible focus indicators, and color plus text for answer feedback. Historical charts remain in their original colors.</p></section><section class="card"><h2>Backup & transfer progress</h2><p>Export your scores, session, learned lessons, bookmarks, notes, pilot records, settings and review schedule into one file. Store it privately; importing a backup replaces this device’s saved progress.</p><div class="row"><button class="primary" id="exportBackup">Export backup file</button><button id="copyBackup">Copy backup text</button></div><label class="field" style="margin-top:16px">Import backup file<input type="file" id="backupFile" accept=".json,application/json"></label><details style="margin-top:12px"><summary>Or paste backup text</summary><textarea id="backupPaste" rows="5" placeholder="Paste a previously exported backup"></textarea><button id="restoreText">Restore from text</button></details><p id="backupStatus" class="small muted" role="status"></p></section><section class="card"><h2>Help and information</h2><div class="toolgrid">${proTile('report','Report an issue','Save a draft or open public feedback')}${proTile('about','About & privacy','Source review and release notes')}${proTile('orientation','How to use the course','A guided starting point')}${proTile('resources','FAA resources','Official documents and figures')}</div></section></div>`+footer();$('themeSelect').onchange=e=>{s.theme=e.target.value;proSave();applyAppearance()};$('fontSelect').onchange=e=>{s.font=e.target.value;proSave();applyAppearance()};$('exportBackup').onclick=downloadBackup;$('copyBackup').onclick=async()=>{try{await navigator.clipboard.writeText(backupText());$('backupStatus').textContent='Backup copied. Store it somewhere private.'}catch(e){$('backupStatus').textContent='Clipboard access unavailable. Use Export backup file instead.'}};$('backupFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>3000000)throw Error('Backup file is too large.');restoreBackup(await file.text())}catch(err){$('backupStatus').textContent='Import failed: '+err.message;e.target.value=''}};$('restoreText').onclick=()=>{try{restoreBackup($('backupPaste').value)}catch(err){$('backupStatus').textContent='Import failed: '+err.message}};bindPro();goTop()}
+function showAbout(){screen='proAbout';app.innerHTML=pageTop('About & source review','Settings','settings')+`<div class="stack"><section class="card"><div class="row"><img src="./icon-192.png" alt="Remote Pilot Prep icon" width="56" height="56" style="border-radius:12px"><div><h2 style="margin:0">Remote Pilot Prep</h2><p class="small muted" style="margin:0">Independent Part 107 study course · v${PRO_VERSION}</p></div></div><p style="margin-top:14px">Free independent preparation. Not affiliated with or endorsed by the FAA, PSI, or an aircraft manufacturer. No pass guarantee. Questions use independently authored scenarios and adapted public sample concepts, not confidential test material.</p><p>Historical charts and simplified diagrams are for study only, not navigation or operational authorization.</p></section><section class="card"><h2>Source review</h2><p>Reference index reviewed ${PRO_DATE}. The bank has been mechanically checked for valid lesson and figure links, distinct answer choices and duplicate question text. An AI-assisted review covered all ${BANK.length} questions, choices and explanations, ${tutorialTotal} lessons, visual drills, scenarios, glossary and quick references. Independent instructor verification is still pending. <a href="https://github.com/wdmarshall-gif/FAA-part-107/blob/main/REVIEW.md" target="_blank" rel="noopener">See the item review log</a>.</p><p>Practice → Study → Commonly missed topics combines instructor reports with the <a href="https://www.faa.gov/data_research/aviation_data_statistics/test_statistics/frequently_missed_acs_codes_fy_2025_2q.pdf" target="_blank" rel="noopener">FAA report for July 2024 to June 2025</a>. Its UAG entry is Declaration of Compliance (UA.I.E.K13). The other topics are practice recommendations.</p><ul class="resource"><li><a href="${links.acs}" target="_blank" rel="noopener">FAA Remote Pilot ACS (FAA-S-ACS-10B)</a> · curriculum task groups.</li><li><a href="${links.psi}" target="_blank" rel="noopener">PSI UAG bulletin (effective September 29, 2025)</a> · test specifications and current study weighting.</li><li><a href="${links.matrix}" target="_blank" rel="noopener">FAA knowledge testing matrix</a> · 60 scored, 120 minutes, passing score 70%.</li><li><a href="${links.part107}" target="_blank" rel="noopener">Current 14 CFR Part 107</a> · regulations.</li><li><a href="${links.people}" target="_blank" rel="noopener">FAA operations over people</a> · overflight categories.</li><li><a href="${links.rid}" target="_blank" rel="noopener">FAA Remote ID</a> · requirements.</li><li><a href="${links.charts}" target="_blank" rel="noopener">FAA Chart User’s Guide</a> and <a href="${links.supp}" target="_blank" rel="noopener">testing supplement</a> · chart study.</li><li><a href="${links.aim}" target="_blank" rel="noopener">Aeronautical Information Manual</a> and <a href="${links.phak}" target="_blank" rel="noopener">Pilot’s Handbook of Aeronautical Knowledge</a> · aviation concepts.</li></ul><button data-pro="standards" class="wide">View curriculum mapping</button></section><section class="card"><h2>Test-day checklist</h2><ol><li>Use IACRA to obtain an FAA Tracking Number before scheduling.</li><li>Schedule the UAG knowledge test through PSI, and verify the current identification/address requirements and testing-center instructions.</li><li>Complete timed mocks without looking up answers. Review the concepts you miss rather than memorizing letters.</li><li>After passing, follow the FAA application steps for issuance of your remote pilot certificate.</li></ol><p><a href="https://iacra.faa.gov/" target="_blank" rel="noopener">IACRA</a> · <a href="https://faa.psiexams.com/" target="_blank" rel="noopener">PSI exam scheduling</a> · <a href="https://www.faa.gov/uas/commercial_operators" target="_blank" rel="noopener">FAA certification steps</a></p></section><section class="card"><h2>Privacy</h2><p>There is no account, shared score database, or in-app analytics tracking. Your scores, study plan, notes, pilot records, bookmarks and reports stay in browser storage on this device. The site is publicly hosted on GitHub Pages; its host may process standard web request data. External FAA/PSI/GitHub links follow their own privacy practices. Export backups privately; opening a public GitHub issue can share its contents.</p><p>Clearing website data, removing a web app or changing devices may remove or isolate your progress. Back up your progress before clearing data.</p></section><section class="card"><h2>Release history</h2><div class="pro-list"><article class="pro-saved-item"><strong>7.0 · ${PRO_DATE}</strong><p>Question and lesson review, chart and diagram corrections, 46 public sample topics, direct lesson navigation and a simpler study dashboard.</p></article><article class="pro-saved-item"><strong>6.0 · December 16, 2026</strong><p>Guided study plans, diagnostic, bookmarks and notes, course index, source audit, additional lessons and questions, visual trainers, backup, accessible appearance settings and feedback drafts.</p></article><article class="pro-saved-item"><strong>5.0 · December 2026</strong><p>550-question bank, two reserved mock exams, spaced review, confidence tracking, chart and weather drills, quick references, mobile navigation.</p></article><article class="pro-saved-item"><strong>4.0 and earlier</strong><p>Initial offline practice exam, historical FAA charts, linked tutorial course and recall cards.</p></article></div></section></div>`+footer();bindPro();goTop()}
+function showPilotFromProgress(){showPilot()}
 const proResetProgress=showProgress;
-showProgress=function(){proResetProgress();const btn=$('reset');if(btn)btn.onclick=()=>{if(confirm('Reset question history, active session, reviews, diagnostic and drill results? Your bookmarks, notes, plan, settings and learned lessons will remain.')){const x=pro();delete x.diagnostic;delete x.missionBest;state={stats:{},freshUsed:[],drills:{},pro:x};hist=[];session=null;save();showProgress()}}};
+showProgress=function(){proResetProgress();app.querySelector('h1').insertAdjacentHTML('afterend','<button class="jumpLink" id="trackDates8">Pilot dashboard · dates and reminders ›</button>');$('trackDates8').onclick=showPilotFromProgress;const btn=$('reset');if(btn)btn.onclick=()=>{if(confirm('Reset question history, active session, reviews, diagnostic and drill results? Your bookmarks, notes, plan, settings and learned lessons will remain.')){const x=pro();delete x.diagnostic;delete x.missionBest;state={stats:{},freshUsed:[],drills:{},pro:x};hist=[];session=null;save();showProgress()}}};
 function showCalculator(){let dialog=$('calcDialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='calcDialog';dialog.className='pro-calculator';dialog.innerHTML='<div class="row between"><h2>Calculator</h2><button id="closeCalc">Close ×</button></div><output id="calcDisplay" class="calc-display" aria-live="polite">0</output><div id="calcKeys" class="calc-grid"></div><p class="small muted">Four-function practice calculator.</p>';document.body.append(dialog);$('closeCalc').onclick=()=>dialog.close()}let first=null,op=null,next=false,value='0';const render=()=>{$('calcDisplay').textContent=(first!==null&&op?first+' '+op+'  ':'')+value};const compute=()=>{if(first===null||!op||next)return;const v=Number(value);const r=op==='+'?first+v:op==='−'?first-v:op==='×'?first*v:first/v;value=Number.isFinite(r)?String(+r.toPrecision(10)):'Error';first=null;op=null;next=true};const keys=['C','±','⌫','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','='];$('calcKeys').innerHTML=keys.map(k=>`<button data-calc="${k}" ${k==='='?'class="primary"':''}>${k}</button>`).join('');$('calcKeys').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.calc;if(k==='C'){first=null;op=null;next=false;value='0'}else if(k==='±'){if(value!=='0'&&value!=='Error')value=value.startsWith('-')?value.slice(1):'-'+value}else if(k==='⌫'){value=value.length>1?value.slice(0,-1):'0';if(value==='-')value='0'}else if(['+','−','×','÷'].includes(k)){if(value==='Error')return;if(!next)compute();first=Number(value);op=k;next=true}else if(k==='='){compute()}else{if(next||value==='Error'){value='0';next=false}if(k==='.'){if(!value.includes('.'))value+='.'}else if(value.length<14)value=value==='0'?k:value+k}render()});render();dialog.showModal()}
 const proQuestion=showQuestion;
 showQuestion=function(keep=false){proQuestion(keep);
@@ -274,7 +276,7 @@ if(screen==='question'){
 }
 if(session&&screen==='question'&&!session.done){const tag=$('questionCard').querySelector('.row.between');tag?.insertAdjacentHTML('beforeend','<button id="calculatorBtn" class="small">Calculator</button>');if($('calculatorBtn'))$('calculatorBtn').onclick=showCalculator}}
 const originalNavSync=syncNav;
-syncNav=function(){const map={proPlan:'home',proOrientation:'home',proDiagnostic:'practice',proSaved:'learn',proStandards:'learn',proGlossary:'learn',proExplorer:'drills',proSymbols:'drills',proTraffic:'drills',proWeather:'drills',proScenario:'drills',proScenarioList:'drills',proSettings:'progress',proAbout:'progress',proReports:'progress',proReportQ:'practice'};if(!map[screen])return originalNavSync();document.querySelectorAll('#mainNav [data-nav]').forEach(b=>{if(b.dataset.nav===map[screen])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
+syncNav=function(){const map={pilot:'home',night:'learn',recurrent:'learn',proPlan:'home',proOrientation:'home',proDiagnostic:'practice',proSaved:'learn',proStandards:'learn',proGlossary:'learn',proExplorer:'drills',proSymbols:'drills',proTraffic:'drills',proWeather:'drills',proScenario:'drills',proScenarioList:'drills',proSettings:'progress',proAbout:'progress',proReports:'progress',proReportQ:'practice'};if(!map[screen])return originalNavSync();document.querySelectorAll('#mainNav [data-nav]').forEach(b=>{if(b.dataset.nav===map[screen])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
 // Initial render from base app followed by enhanced feature installation.
 document.querySelectorAll('#mainNav [data-nav]').forEach(b=>b.onclick=()=>{proReturn=null;navigate(b.dataset.nav)});
 new MutationObserver(syncNav).observe(app,{childList:true});
@@ -313,14 +315,14 @@ document.querySelector('header').append(topSettings);
 showHome=function(){
  tutorialBack=proReturn=null;screen='home';
  const x=pro(),r=readiness(),due=dueQuestions().length,active=session&&!session.done,starter=!session&&!x.diagnostic&&!Object.keys(state.stats).length&&!tutorialLearnedTotal();
- const label=active?(session.kind==='diagnostic'?'Diagnostic':session.mode==='exam'?'Mock exam':'Practice session'):starter?'Getting started':'Daily practice';
+ const label=active?(session.kind==='recurrent'?'Recurrent assessment':session.kind==='diagnostic'?'Diagnostic':session.mode==='exam'?'Mock exam':'Practice session'):starter?'Getting started':'Daily practice';
  const title=active?'Pick up where you left off':starter?'Find your starting point':due?'Review what’s due':'Smart practice';
  const sub=active?`Question ${session.pos+1} of ${session.items.length} · ${session.items.filter(i=>i.answer!==null).length} answered`:starter?'Try five questions from each knowledge area to see what to study first.':due?`${countText(due)} due. Your next set prioritizes missed and uncertain answers.`:'Practice 15 questions drawn from weak areas and new material.';
  const days=daysUntil(x.plan.date);
  const hero=`<section class="runway"><div class="intro"><div class="kicker">${label}</div><h1>${title}</h1><p>${sub}</p><div class="row"><button id="mainAction">${active?'Resume':starter?'Open diagnostic':'Start 15'} →</button><button class="alt7" data-pro="${starter?'learn':'plan'}">${starter?'Browse lessons':'Study plan'}</button></div></div>
  <button class="readout" data-pro="progress" aria-label="View detailed progress"><span><b>${tutorialLearnedTotal()}<small>/${tutorialTotal}</small></b>Lessons learned</span><span><b>${fmtPct(r.correct,r.seen.length)}</b>30-day accuracy</span><span><b>${due}</b>Due for review</span></button></section>`;
  const tools=link7('plan','plan','Study plan',days!=null&&days>=0?(days?days+' days until your test':'Test day'):'Set a test date and daily goal')+link7('library','pin','Saved items','Bookmarks and notes')+link7('reference','exam','Quick reference','Rules, charts and common traps');
- render7(hero+`<div class="twins">${section7('Suggested lessons',lessonSuggestions(3),text7('learn','All lessons'))}${section7('Study tools',tools,text7('orientation','How to use'))}</div><div class="end7"><span>${BANK.length} questions · ${tutorialTotal} lessons · v${PRO_VERSION}</span>${text7('about','Sources & privacy')}</div>`);
+ render7(hero+flightBar()+`<div class="twins">${section7('Suggested lessons',lessonSuggestions(3),text7('learn','All lessons'))}${section7('Study tools',tools,text7('orientation','How to use'))}</div><div class="end7"><span>${BANK.length} questions · ${tutorialTotal} lessons · v${PRO_VERSION}</span>${text7('about','Sources & privacy')}</div>`);
  $('mainAction').onclick=active?resume:starter?showDiagnostic:()=>begin('study','smart',15);
 };
 let expanded7=null,query7='';
@@ -334,7 +336,7 @@ showTutorialHome=function(){
  }).join('');
  render7(title7('Learn',text7('library','Saved items'))+tutorialNotice()+`<div class="course-search"><label class="sr-only" for="courseSearch">Search lessons</label><input type="search" id="courseSearch" placeholder="Search ${tutorialTotal} lessons, e.g. prop guards" value="${esc(query7)}"><div class="course-search-results" id="courseSearchResults" aria-live="polite"></div></div>
  <div class="twins learn7"><div>${section7('Course topics',decks,`<span class="muted small">${tutorialLearnedTotal()} of ${tutorialTotal} learned</span>`)}</div>
- <div>${section7('Study library',link7('glossary','learn','Aviation glossary',GLOSSARY.length+' terms')+link7('reference','exam','Quick reference')+link7('standards','layers','Course index','17 FAA ACS task groups')+link7('resources','chart','FAA charts & sources'))}
+ <div>${section7('Pilot courses',link7('night','moon','Night operations')+link7('recurrent','refresh','Recurrent prep'))}${section7('Study library',link7('glossary','learn','Aviation glossary',GLOSSARY.length+' terms')+link7('reference','exam','Quick reference')+link7('standards','layers','Course index','17 FAA ACS task groups')+link7('resources','chart','FAA charts & sources'))}
  <details class="minor7"><summary>About the course & reset</summary><p class="small">Each question links to at least one lesson. Reserved exams stay separate from lesson practice. Historical charts are for study only. External sources require internet.</p><button id="tutorialReset">Reset lesson progress</button></details></div></div>`);
  const search=$('courseSearch');
  search.oninput=()=>{query7=search.value;courseSearch(query7);app.querySelector('.learn7').hidden=!!query7.trim()};search.oninput();
@@ -349,7 +351,8 @@ showPractice=function(){
  const stack=app.querySelector('.stack'),study=$('smartStart').closest('section'),custom=$('topic').closest('section'),mock=$('examStart').closest('section'),fresh=$('freshStart').closest('section'),diag=app.querySelector('.pro-compact');
  const panel=document.createElement('div');panel.className='course7';
  panel.innerHTML=title7('Practice',text7('library','Saved items'))+`<div class="seg7" role="group" aria-label="Practice format"><button data-mode="study">Study</button><button data-mode="diagnostic">Diagnostic</button><button data-mode="exam">Mock exams</button></div><div class="stack"><div id="study7" class="twins"></div><div id="diagnostic7"></div><div id="exam7" class="twins"></div></div>`;
- panel.querySelector('#study7').append(study,custom);panel.querySelector('#diagnostic7').append(diag);panel.querySelector('#exam7').append(mock,fresh);
+ panel.querySelector('#study7').append(study,custom);
+ custom.insertAdjacentHTML('beforeend','<div class="fast7"><button class="jumpLink" data-pro="night">Night flight ›</button><button class="jumpLink" data-pro="recurrent">Recurrent prep ›</button></div>');panel.querySelector('#diagnostic7').append(diag);panel.querySelector('#exam7').append(mock,fresh);
  if(stack.firstElementChild)panel.prepend(stack.firstElementChild);
  app.replaceChildren(panel);panel.insertAdjacentHTML('afterend',footer());panel.insertAdjacentHTML('beforebegin',notice());
  mock.querySelector('p').textContent='120 minutes · 65 questions · 60 scored · 70% to pass. Five unscored items are mixed in. Feedback appears after submission. You may continue into overtime here.';
@@ -358,7 +361,7 @@ showPractice=function(){
  const topic=$('topic'),note=custom.querySelector('p'),original=note.textContent;
  function explainTopic(){
   const count=poolFor(topic.value).length;
-  note.textContent=topic.value==='declarations'?`${count} questions on FAA ACS UA.I.E.K13 and related rules. Check labels, serial numbers, methods and records.`:topic.value==='pitfalls'?`${count} questions drawn from FAA miss data and instructor reports. This set is separate from your own missed answers.`:original;
+  note.textContent=topic.value==='night'?`${count} questions on night flying, equipment, airspace and vision.`:topic.value==='currency'?`${count} questions on currency and returning to flight.`:topic.value==='declarations'?`${count} questions on FAA ACS UA.I.E.K13 and related rules. Check labels, serial numbers, methods and records.`:topic.value==='pitfalls'?`${count} questions drawn from FAA miss data and instructor reports. This set is separate from your own missed answers.`:original;
  }
  topic.addEventListener('change',explainTopic);
  const buttons=panel.querySelectorAll('[data-mode]');
@@ -373,4 +376,241 @@ showDrills=function(){
  render7(title7('Drills',text7('reference','Quick reference'))+`<div class="twins"><div>${section7('Charts & airspace',charts)}${section7('Weather',wx)}</div><div>${section7('Flight operations',flight)}${section7('Review',link7('traps','exam','Common exam traps')+link7('resources','learn','FAA charts & sources'))}</div></div>`);
  app.querySelector('[data-pro="map7"]').onclick=()=>showChartDrill(0);app.querySelector('[data-pro="reports7"]').onclick=()=>showWxDrill(0)
 };
+// Flight tools share lessons and question IDs with the main course.
+Object.assign(icons7,{
+ moon:'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14ZM17 3v6m-3-3h6',
+ refresh:'M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6',
+ pilot:'M3 5h18v15H3zM7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4'
+});
+const nightIDs=[14,15,16,17,18,186,187,266,268,398,399,574,...Array.from({length:16},(_,i)=>611+i)];
+const currencyIDs=[48,49,...Array.from({length:14},(_,i)=>627+i)];
+const flightCheck=[
+ ['Pilot and crew','Confirm knowledge recency and night qualification, fitness, roles, visual scan and traffic calls.'],
+ ['Airspace and time','Verify charts, NOTAMs, restrictions, local launch access and any required authorization for the entire window.'],
+ ['Weather and sight','Verify at least 3 SM flight visibility from the control station, 500 ft below and 2,000 ft horizontal cloud separation, wind limits and VLOS.'],
+ ['Aircraft and lighting','Check registration, Remote ID compliance, props, payload and balance. Verify a working anti-collision light visible at least 3 SM with sufficient flash rate.'],
+ ['People and traffic','Avoid overflight unless applicable requirements are met. Protect bystanders and stay well clear of other aircraft.'],
+ ['Route and recovery','Check wires, terrain, sensors, link and return height. Brief alternates, energy reserve and actions for light or link failure.']
+];
+const courseKinds={night:'Night operations',currency:'Currency review',recurrent:'Recurrent assessment'};
+function flightBar(){
+ const next=pilotDeadlines()[0],due=next&&next.days<=90;
+ const tile=(route,icon,title,sub)=>`<button data-pro="${route}">${icon7(icon)}<span>${title}<small>${sub}</small></span></button>`;
+ return `<div class="pilotBar" aria-label="Pilot tools" role="group">${tile('night','moon','Night flight','Lessons & checklist')}${tile('recurrent','refresh','Recurrent prep','Review & assessment')}${tile('pilot','pilot','Pilot dashboard','Currency & aircraft')}</div>${due?`<button class="flightAlert" data-pro="pilot">${esc(next.name)} · ${deadlineWords(next)} ›</button>`:''}`;
+}
+function flightHead(title,route='home',label='Home'){
+ return `<div class="flightHead"><button class="jumpLink" data-pro="${route}">‹ ${label}</button><h1>${title}</h1></div>`;
+}
+function resource8(url,name,desc=''){
+ return `<a class="fLink" rel="noopener noreferrer" target="_blank" href="${url}"><span>${name}${desc?`<small>${desc}</small>`:''}</span><span aria-hidden="true">↗</span></a>`;
+}
+function flightUnits(keys){
+ const learned=keys.filter(k=>tutorialState.learned[k]).length;
+ return section7('Quick lessons',keys.map((key,i)=>{
+  const [d,p]=key.split(':').map(Number),c=TUTORIALS[d].cards[p],yes=!!tutorialState.learned[key];
+  return `<details class="fUnit" name="course-unit"><summary><span class="fNumber">${yes?'✓':i+1}</span><span>${esc(c.title)}</span></summary><div class="unitBody">
+  ${c.fig?`<button class="nightFig" data-illustration="${c.fig}" aria-label="Enlarge ${esc(FIGURES[c.fig].title)}">${FIGURES[c.fig].svg}<small>Tap to enlarge</small></button>`:''}
+  <ul>${c.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <details class="recall8"><summary>${esc(c.question)}</summary><p>${esc(c.answer)}</p></details>
+  <div class="row between"><button data-learn8="${key}" aria-pressed="${yes}">${yes?'Learned ✓':'Mark learned'}</button><a href="${links[c.ref]}" target="_blank" rel="noopener">${esc(tutorialRefName[c.ref])} ↗</a></div></div></details>`;
+ }).join(''),`<span id="countUnits" class="small muted">${learned} of ${keys.length} learned</span>`);
+}
+function wireUnits(keys){
+ app.querySelectorAll('[data-illustration]').forEach(b=>b.onclick=()=>openFigure(b.dataset.illustration));
+ app.querySelectorAll('[data-learn8]').forEach((b,i)=>b.onclick=()=>{
+  const k=b.dataset.learn8,v=!tutorialState.learned[k];tutorialState.learned[k]=v;saveTutorial();
+  b.textContent=v?'Learned ✓':'Mark learned';b.setAttribute('aria-pressed',String(v));
+  b.closest('.fUnit').querySelector('.fNumber').textContent=v?'✓':i+1;
+  $('countUnits').textContent=tutorialStorageOK?keys.filter(k=>tutorialState.learned[k]).length+' of '+keys.length+' learned':'Storage unavailable';
+  if(v)b.closest('.fUnit').open=false;
+ });
+ app.querySelectorAll('.fUnit').forEach(el=>el.ontoggle=()=>{if(el.open&&el.getBoundingClientRect().top<60)el.scrollIntoView({block:'start'})});
+}
+function showNight(){
+ screen='night';tutorialBack=proReturn=null;
+ const keys=['4:26','4:27','4:28','4:29'];
+ const tools=`<details class="fUnit"><summary>${icon7('moon')}<span>Twilight lighting times</span></summary>
+ <div class="unitBody"><p>Outside Alaska, enter official local times for your location and date. In Alaska use the Air Almanac.</p>
+ <div class="timePair"><label class="field">Sunrise<input type="time" id="sunUp"></label><label class="field">Sunset<input type="time" id="sunDown"></label></div>
+ <output id="intervals" aria-live="polite">Enter either or both times.</output><p class="small muted">These are the §107.29 twilight windows. Lighting is also required at night. Keep it on across the transitions.</p>
+ ${resource8('https://aa.usno.navy.mil/data/RS_OneDay','Look up sunrise and sunset','U.S. Naval Observatory')}</div></details>
+ <details class="fUnit"><summary>${icon7('exam')}<span>Night preflight checklist <small id="checkedCount">0 / 6</small></span></summary><div class="unitBody">
+ <p class="small muted">Planning aid for routine operations. Resets when you leave this page.</p>
+ ${flightCheck.map(([title,detail])=>`<label class="ck8"><input type="checkbox"><span><strong>${title}</strong>${detail}</span></label>`).join('')}
+ <button id="clearCheck" class="wide">Reset checklist</button></div></details>`;
+ const active=session?.kind==='night'&&!session.done;
+ render7(flightHead('Night operations')+`<div class="twins flightGrid"><div>
+ <section class="brief8 nightBrief"><div class="kicker">Night flight</div><h2>Before you fly after dark</h2><p>The updated initial test covers night knowledge. Stay current, verify lighting and check airspace for your flight window.</p>
+ <button id="startNight">${active?'Resume night quiz':'Start night quiz · 15'} →</button></section>
+ ${flightUnits(keys)}</div><div>${section7('Field tools',tools)}
+ ${section7('Official guidance',resource8(links.nightRule,'Night and twilight rules','14 CFR §107.29')+resource8(links.nightFAA,'Airspace authorizations','Check coverage for night operations'))}
+ <button class="jumpLink" data-pro="recurrent">Review pilot currency ›</button></div></div>`);
+ wireUnits(keys);
+ $('startNight').onclick=active?resume:()=>begin('study','night',15);
+ const checks=[...app.querySelectorAll('.ck8 input')];
+ function recount(){$('checkedCount').textContent=checks.filter(b=>b.checked).length+' / '+checks.length}
+ checks.forEach(b=>b.onchange=recount);$('clearCheck').onclick=()=>{checks.forEach(b=>b.checked=false);recount()};
+ function compute(){
+  const a=$('sunUp').value,b=$('sunDown').value;
+  $('intervals').textContent=[a&&'Morning  '+shiftClock(a,-30)+' to '+a,b&&'Evening  '+b+' to '+shiftClock(b,30)].filter(Boolean).join('\n')||'Enter either or both times.';
+ }
+ $('sunUp').oninput=$('sunDown').oninput=compute;
+}
+function shiftClock(key,minutes){
+ const [h,m]=key.split(':').map(Number),n=h*60+m+minutes,u=(n+1440)%1440;
+ return String(Math.floor(u/60)).padStart(2,'0')+':'+String(u%60).padStart(2,'0')+(n<0?' (previous day)':n>=1440?' (next day)':'');
+}
+function showRecurrent(){
+ screen='recurrent';tutorialBack=proReturn=null;
+ const keys=['0:31','0:32','0:33','0:34'],active=session?.kind==='recurrent'&&!session.done;
+ const last=hist.find(h=>h.mode==='recurrent');
+ const dates=pilotDeadlines().find(x=>x.pilot);
+ const study=`<section class="brief8"><div class="kicker">Practice only</div><h2>Recurrent assessment</h2><p>25 questions covering all five areas. Take your time. Review answers after submitting. Only qualifying FAA training or testing counts for currency.</p><button id="startRecurrent">${active?'Resume assessment':'Start assessment'} →</button>${last?`<p class="last8">Last score · ${last.correct}/${last.total} on ${formatDate8(todayKey(new Date(last.date)))}</p>`:''}</section>`;
+ const links8=resource8(links.a677,'ALC-677 · General recurrent','Free for any Part 107 certificate holder, even after a lapse')+
+ resource8(links.a515,'ALC-515 · Part 61 alternative','For eligible non-student Part 61 pilots meeting flight review requirements')+
+ resource8(links.recurrentFAA,'FAA certification and recency guide','Initial and recurrent pathways');
+ render7(flightHead('Recurrent prep')+`<div class="twins flightGrid"><div>${study}${flightUnits(keys)}</div><div>
+ ${section7('Official FAA training',links8)}
+ ${section7('Your next steps',link7('pilot','pilot','Pilot dashboard',dates?'Recency through '+formatDate8(dates.date):'Record an official completion date')+link7('night','moon','Night operations','Equipment, vision and contingencies')+`<button id="currencyStudy" class="task">${icon7('learn')}<span>Currency quiz<small>10 questions with immediate feedback</small></span><span>›</span></button>`)}
+ <p class="small muted">The FAA courses require internet access. Save your FAA completion certificate somewhere you can show it.</p></div></div>`);
+ wireUnits(keys);$('startRecurrent').onclick=active?resume:startRecurrent;$('currencyStudy').onclick=()=>begin('study','currency',10);
+}
+// Fixed distribution for a refresher, independent of both reserved mock forms.
+function recurrentItems(){
+ const pick=(ids,n)=>prioritize(ids.map(i=>byId[i]).filter(q=>q&&!q.reserve)).slice(0,n);
+ const group=(i,n)=>prioritize(poolFor(CAT[i]).filter(q=>q.id<401&&!nightIDs.includes(q.id))).slice(0,n);
+ const qs=[...pick(currencyIDs,4),...pick(nightIDs,3),...pick([7,9,24,26,31,41,42,51,55,61,62,70,71,259,279,581,584,591,592],4),...group(1,3),...group(2,3),...group(3,2),...pick([157,158,163,168,201,213,238,602],2),...pick([171,172,177,181,183,184,188,189,193,194,195,196,387,389,396,609],2),...pick([190,191,192,198,204,373,374,397,608],2)];
+ return shuffle(qs).map(q=>item(q,false));
+}
+function startRecurrent(){
+ if(session&&!session.done&&!confirm('Replace your unfinished session with the recurrent assessment?'))return;
+ session={mode:'exam',kind:'recurrent',items:recurrentItems(),pos:0,start:Date.now(),end:null,done:false};reviewFilter='all';save();showQuestion();
+}
+function recurrentResults(){
+ screen='results';const s=session,r=scoring(s),miss=s.items.filter(i=>i.answer!==0);
+ const areas=CAT.map(c=>{const a=s.items.filter(i=>byId[i.id].cat===c);return a.length?`<div class="historyline"><span>${esc(c)}</span><b>${a.filter(i=>i.answer===0).length}/${a.length}</b></div>`:''}).join('');
+ const wrong=miss.map(i=>`<button class="task" data-miss8="${s.items.indexOf(i)}"><span><small>Question ${s.items.indexOf(i)+1} · ${i.answer===null?'Skipped':'Missed'}</small>${esc(byId[i.id].q)}</span><span>›</span></button>`).join('');
+ render7(flightHead('Assessment results','recurrent','Recurrent prep')+`<div class="twins"><div><section class="brief8"><div class="kicker">Practice score</div><h2>${r.correct} of ${r.total} correct · ${fmtPct(r.correct,r.total)}</h2><p>Practice does not update FAA currency. Complete your official course and keep the certificate.</p><button id="review8">Review all answers</button></section>
+ ${section7('Performance',`<div class="unitBody">${areas}</div>`)}</div><div>${wrong?section7('Review missed answers',wrong):''}
+ ${section7('Next steps',link7('recurrent','refresh','Recurrent prep','Official courses and lessons')+link7('pilot','pilot','Pilot dashboard','Track official completion dates'))}</div></div>`);
+ function review(i){reviewFilter='all';jump(i)}
+ $('review8').onclick=()=>review(0);app.querySelectorAll('[data-miss8]').forEach(b=>b.onclick=()=>review(+b.dataset.miss8));
+}
+// Dates are local calendar dates. Do not convert these to UTC instants.
+const courseNames8=['Initial UAG test','ALC-677 recurrent','ALC-515 recurrent','ALC-451 initial'];
+function pilotData(){return pro().pilot||{issued:'',training:[],aircraft:[]}}
+function isDay8(k){return typeof k==='string'&&/^(19|20|21)\d\d-\d\d-\d\d$/.test(k)&&todayKey(dateFor(k))===k}
+function expiry8(k){const d=dateFor(k);return todayKey(new Date(d.getFullYear()+2,d.getMonth()+1,0,12))}
+function formatDate8(k){return dateFor(k).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function validatePilot(y){
+ if(y==null)return {issued:'',training:[],aircraft:[]};
+ const invalid=()=>{throw Error('Check the pilot dates and records in this backup.')};
+ if(!obj(y)||(y.issued!==''&&!isDay8(y.issued)))invalid();
+ const out={issued:y.issued};
+ for(const type of ['training','aircraft']){
+  if(!Array.isArray(y[type])||y[type].length>1000)invalid();
+  out[type]=y[type].map(r=>{
+   if(!obj(r)||!isDay8(r.date)||typeof r.title!=='string'||!r.title.trim()||r.title.length>50||typeof r.note!=='string'||r.note.length>200||(type==='training'&&!courseNames8.includes(r.title)))invalid();
+   return {date:r.date,title:r.title,note:r.note};
+  });
+ }
+ return out;
+}
+function pilotDeadlines(data=pilotData(),today=todayKey()){
+ const recent=data.training.filter(t=>t.date<=today).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const rows=data.aircraft.map((r,i)=>({name:r.title+' registration',date:r.date,index:i}));
+ if(recent)rows.push({name:'Pilot currency',date:expiry8(recent.date),pilot:true,source:recent});
+ return rows.map(r=>({...r,days:Math.round((dateFor(r.date)-dateFor(today))/86400000)})).sort((a,b)=>a.days-b.days);
+}
+function deadlineWords(row){
+ const d=row.days;
+ return d<0?(row.pilot?'Lapsed':'Expired'):d===0?'Ends today':d===1?'Ends tomorrow':d+' days left';
+}
+function dayOffset8(date,n){const d=dateFor(date);d.setDate(d.getDate()+n);return todayKey(d)}
+function calendar8(rows,today=todayKey()){
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Remote Pilot Prep//Reminders//EN','CALSCALE:GREGORIAN'];
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
+ const safe=t=>t.replace(/\\/g,'\\\\').replace(/[\r\n]+/g,' ').replace(/[,;]/g,c=>'\\'+c);
+ let count=0;
+ for(const row of rows){
+  for(const n of [90,60,30,0]){
+   const when=dayOffset8(row.date,-n);if(when<today)continue;
+   const date=when.replaceAll('-',''),expiry=row.date.replaceAll('-','');
+   const text=safe(row.name+' ends '+(n?'in '+n+' days':'today'));
+   lines.push('BEGIN:VEVENT','UID:uag-'+(row.pilot?'pilot':'uas'+row.index)+'-'+expiry+'-'+n+'@remote-pilot-prep','DTSTAMP:'+stamp,
+    'DTSTART:'+date+'T090000','DTEND:'+date+'T091500','TRANSP:TRANSPARENT','SUMMARY:'+text,
+    'DESCRIPTION:'+safe('Recorded end date '+row.date+'. Verify your FAA records.'),
+    'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:'+text,'END:VALARM','END:VEVENT');
+   count++;
+  }
+ }
+ lines.push('END:VCALENDAR');
+ const fold=line=>{let length=0,out='';for(const ch of line){const size=new TextEncoder().encode(ch).length;if(length+size>73){out+='\r\n ';length=1}out+=ch;length+=size}return out};
+ return {count,text:lines.map(fold).join('\r\n')+'\r\n'};
+}
+function exportReminders(){
+ const data=calendar8(pilotDeadlines());if(!data.count)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.text],{type:'text/calendar;charset=utf-8'}));a.download='Part107-reminders.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $('export8status').textContent='Open the .ics file in your calendar to import '+data.count+' event'+(data.count===1?'':'s')+'. Check calendar notifications after import.';
+}
+function showPilot(message=''){
+ screen='pilot';tutorialBack=proReturn=null;
+ const data=pilotData(),rows=pilotDeadlines(data),pilot=rows.find(r=>r.pilot);
+ const issued=data.issued?formatDate8(data.issued):'Add issue date';
+ const status=pilot?`<div class="kicker">Knowledge recency · ${deadlineWords(pilot)}</div><h2>${pilot.days<0?'Lapsed after':'Current through'} ${formatDate8(pilot.date)}</h2><p>${esc(pilot.source.title)} · ${formatDate8(pilot.source.date)}${pilot.days<0?'<br>Restore recency before acting as remote PIC.':''}</p>`:`<div class="kicker">Knowledge recency</div><h2>When is training due?</h2><p>Enter your initial test pass date or qualifying training completion. A certificate issue date alone cannot establish recency.</p>`;
+ const hero=`<section class="brief8 ${pilot&&pilot.days<=30?'urgent8':''}">${status}<button id="record8">Record test or training</button></section>`;
+ const cert=`<button class="task" id="cert8">${icon7('pilot')}<span>Remote pilot certificate<small>${issued} · No routine expiration</small></span><span>›</span></button>`;
+ const history=data.training.map((item,i)=>({...item,i})).sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<button class="task" data-training8="${t.i}"><span><strong>${esc(t.title)}</strong><small>${formatDate8(t.date)}${t.note?' · '+esc(t.note):''}</small></span><span>›</span></button>`).join('');
+ const list=rows.filter(r=>!r.pilot).map(r=>`<button class="task" data-aircraft8="${r.index}"><span><strong>${esc(data.aircraft[r.index].title)}</strong><small>Expires ${formatDate8(r.date)} · <b class="${r.days<=30?'warn8':''}">${deadlineWords(r)}</b></small></span><span>›</span></button>`).join('');
+ const alerts=`<div class="unitBody"><p>Home shows your earliest deadline within 90 days. Calendar events cover 90, 60 and 30 days before each date and the last day itself.</p>
+ ${rows.some(r=>r.days>=0)?`<button id="calendar8" class="wide">Download calendar alerts (.ics)</button><p class="small muted" id="export8status" role="status">Import once for 9 AM local reminders. Changes here do not update your calendar. Remove outdated events before importing again.</p>`:'<p class="small muted">Add an upcoming date to enable calendar export.</p>'}</div>`;
+ render7(flightHead('Pilot dashboard')+`<div id="pilotMessage" role="status">${esc(message)}</div><div class="twins flightGrid"><div>${hero}
+ ${section7('Pilot records',cert+(history?`<details class="fUnit"><summary>Training history (${data.training.length})</summary>${history}</details>`:'')+link7('recurrent','refresh','Recurrent prep','Practice and official FAA courses'))}
+ <p class="small muted">Based on dates you enter. Keep your official proof of completion. Only record a qualifying test or course. Part 61 eligibility and flight review requirements still apply to that pathway.</p></div>
+ <div>${section7('Aircraft registrations',list||`<div class="unitBody"><p>Use each aircraft’s registered expiration date. A Part 48 registration normally lasts three years.</p></div>`,`<button class="jumpLink" id="addDrone8">+ Add aircraft</button>`)}
+ ${section7('Reminders',alerts)}
+ <details class="minor7"><summary>Privacy, backup and official records</summary>
+ <p>Dates, aircraft nicknames and notes stay in this browser unless exported. Backups contain these records. Calendar files contain dates and nicknames. Neither updates FAA records. Use a nickname instead of a serial or registration number.</p>
+ <button data-pro="settings">Backup & transfer</button>${resource8(links.currencyRule,'§107.65 · Knowledge recency')+resource8(links.registration8,'FAA aircraft registration')}</details></div></div>
+ <dialog id="edit8" aria-labelledby="editTitle"></dialog>`);
+ $('record8').onclick=()=>editPilot('training');$('cert8').onclick=()=>editPilot('issued');$('addDrone8').onclick=()=>editPilot('aircraft');
+ if($('calendar8'))$('calendar8').onclick=exportReminders;
+ for(const type of ['training','aircraft'])app.querySelectorAll('[data-'+type+'8]').forEach(b=>b.onclick=()=>editPilot(type,+b.dataset[type+'8']));
+}
+function editPilot(type,i){
+ const data=pilotData(),cert=type==='issued',train=type==='training',row=cert?{date:data.issued}:data[type][i],d=$('edit8');
+ const title=cert?'Pilot certificate':train?'Test or training':'Aircraft registration';
+ d.innerHTML=`<form id="pilotForm" class="stack"><h2 id="editTitle">${title}</h2>
+ ${cert?'':train?`<label class="field">Qualifying event<select id="event8">${courseNames8.map(n=>`<option ${row?.title===n?'selected':''}>${n}</option>`).join('')}</select></label>`:`<label class="field">Aircraft nickname<input id="name8" autocomplete="off" placeholder="e.g. Mini 3" required maxlength="50" value="${esc(row?.title||'')}"></label>`}
+ <label class="field">${cert?'Initial certificate issue date':train?'Pass or completion date':'Registration expiration date'}<input id="day8" type="date" required min="2016-01-01" max="${cert||train?todayKey():'2199-12-31'}" value="${esc(row?.date||'')}"></label>
+ ${train?`<label class="field">Note (optional)<textarea maxlength="200" rows="2" id="note8" placeholder="e.g. Proof saved in Files">${esc(row?.note||'')}</textarea></label>`:''}
+ <span class="small muted">${train?'Use official results only. An app quiz cannot establish currency.':cert?'For your records only. Enter the qualifying test or course date separately.':'Copy the expiration shown on your FAA certificate.'}</span>
+ <span id="error8" role="alert"></span><div class="row"><button type="button" id="cancel8">Cancel</button><button class="primary" type="submit">Save record</button></div>
+ ${row?.date?'<button type="button" id="delete8">Remove record</button>':''}</form>`;
+ $('cancel8').onclick=()=>d.close();
+ function persist(next,msg){
+  pro().pilot=validatePilot(next);save();d.close();showPilot(storageOK?msg:'Storage unavailable. Export a backup before leaving.');
+ }
+ if(row?.date)$('delete8').onclick=()=>{
+  if(!confirm('Remove this local record? Previously exported calendar events will remain.'))return;
+  const next=structuredClone(data);if(cert)next.issued='';else next[type].splice(i,1);
+  persist(next,'Record removed.');
+ };
+ $('pilotForm').onsubmit=e=>{
+  e.preventDefault();const date=$('day8').value,next=structuredClone(data);
+  const err=msg=>$('error8').textContent=msg;
+  if(!isDay8(date)||((train||cert)&&date>todayKey()))return err('Choose a valid date for this record.');
+  if(cert)next.issued=date;
+  else{
+   const title=(train?$('event8'):$('name8')).value.trim();
+   if(!title)return err('Enter an aircraft nickname.');
+   if(next[type].some((r,j)=>j!==i&&r.title.toLowerCase()===title.toLowerCase()&&(!train||r.date===date)))return err('That record already exists. Edit it or choose a unique nickname.');
+   if(!row&&next[type].length>=1000)return err('Remove an older record before adding another.');
+   next[type][i??next[type].length]={date,title,note:train?$('note8').value.trim():''};
+  }
+  persist(next,'Record saved on this device.');
+ };
+ d.showModal();
+}
+
 showHome();

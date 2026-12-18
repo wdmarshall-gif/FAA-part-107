@@ -1,8 +1,20 @@
 # Remote Pilot Prep — FAA Part 107 Study Course
 
-Free, independent, offline-capable preparation for the FAA Remote Pilot knowledge test. Version 7.1 contains 610 questions (480 regular questions and two disjoint 65-item reserved mock exams), 120 lessons linked to questions, 17 ACS task groups, a balanced 25-question diagnostic, guided study plans, smart review, confidence, 74 glossary terms, notes and bookmarks, chart & weather drills, interactive airspace and traffic trainers, weather diagrams and seven multi-step mission scenarios, quick reference sheets, a four-function practice calculator, and user-controlled progress export/import.
+Free, independent, offline-capable preparation for the FAA Remote Pilot knowledge test. Version 8.0 contains 640 questions (510 regular questions and two disjoint 65-item reserved mock exams), 128 lessons linked to questions, 17 ACS task groups, a balanced 25-question diagnostic, guided study plans, smart review, confidence, 74 glossary terms, notes and bookmarks, chart & weather drills, interactive airspace and traffic trainers, weather diagrams and seven multi-step mission scenarios, quick reference sheets, a four-function practice calculator, and user-controlled progress export/import.
 
 The course is not an official FAA product and is not a guarantee of passage. Questions use original scenarios and adapted public sample concepts, not confidential test material. Historical charts and illustrative diagrams are for test practice, not navigation. The 2025 PSI bulletin specifies 60 scored and five validation items, 120 minutes, and a 70% passing score; the app follows that published format. Sources and task-level curriculum mapping were reviewed December 17, 2026. The [item review log](REVIEW.md) describes the AI-assisted review and verification limits. Independent instructor verification of every item remains recommended.
+
+## Pilot tools
+
+The Home shortcuts lead to three focused views. Learn also links to the two courses. Practice offers night and currency topic filters. Progress links to the dashboard.
+
+- **Night flight** has four illustrated or text lessons, a 15-question quiz drawn from 28 questions, a twilight lighting calculator outside Alaska and a six-part preflight checklist. Enter official local sunrise or sunset from a trusted source. The checklist resets when you leave.
+- **Recurrent prep** offers four refresher lessons, a 10-question currency quiz and a 25-question untimed assessment with post-submission review. Complete the appropriate [official FAA training](https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot) separately.
+- **Pilot dashboard** keeps the pilot certificate issue date separate from qualifying tests and training. Each aircraft uses its own registration expiration date. Tap an entry to edit or remove it. The app calculates calendar months from the latest recorded qualifying event and does not independently validate FAA eligibility.
+
+Home displays a reminder within 90 days. Download and import the optional calendar file for 90, 60 and 30 days before and on each end date at 9 AM local time. Past dates are omitted. Calendar notification settings control alerts. Calendar files are snapshots. Remove superseded events when dates change. A local backup contains pilot records, notes and aircraft nicknames. Protect it and keep FAA completion certificates separately.
+
+For maintainers, [the layout check](tests/responsive.html) displays the same app at selectable phone, tablet and desktop widths. It shares this browser’s progress.
 
 ## Focused study
 

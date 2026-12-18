@@ -157,3 +157,82 @@ button.jumpLink:hover{text-decoration:underline}
  .runway button.readout span{padding-inline:4px}
  #navPanel .navgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+
+/* Pilot tools */
+.pilotBar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pro-surface);border:1px solid var(--line);border-radius:15px;padding:12px 0;margin:0 0 14px;overflow:hidden}
+.pilotBar button{display:flex;align-items:center;justify-content:center;text-align:left;gap:12px;line-height:1.3;border:0;background:transparent;padding:6px 10px;border-radius:0;color:var(--navy)}
+.pilotBar button+button{border-left:1px solid var(--line)}
+.pilotBar button:focus-visible{outline-offset:-3px}
+.pilotBar small,.fLink small,.fUnit summary small{display:block;font-size:13px;font-weight:450;margin-top:2px;color:var(--muted)}
+.pilotBar .glyph,.fUnit .glyph{width:25px;height:25px;color:var(--teal)}
+.flightHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.flightHead h1{margin:0;font-size:clamp(26px,4vw,34px)}
+.flightHead .jumpLink{padding:0 11px 0 0;border-right:1px solid var(--line);border-radius:0}
+.flightGrid a,.flightGrid button,.flightGrid p,.flightGrid label,.flightGrid output,.pilotBar button,.flightAlert,.unitBody,.group .task .warn8{overflow-wrap:anywhere}
+.flightGrid .unit+.unit,.brief8+.unit{margin-top:13px}
+.flightGrid .unitTitle h2{line-height:1.24}
+.brief8{background:linear-gradient(114deg,#0c2d46,#075955);color:white;border-radius:17px;position:relative;overflow:hidden;padding:24px;isolation:isolate}
+.brief8.nightBrief{background:linear-gradient(115deg,#0a2038,#224466)}
+.nightBrief:before{content:'';position:absolute;right:26px;top:15px;width:45px;height:45px;border-radius:50%;box-shadow:-9px 7px 0 #ffd389;transform:rotate(-10deg);z-index:-1}
+.brief8 h2{font-size:clamp(22px,3vw,28px);line-height:1.22;margin:0 0 10px;color:#fff;text-wrap:balance}
+.brief8 .kicker{letter-spacing:1.4px}
+.brief8.nightBrief h2{max-width:80%}
+.brief8 p{font-size:15px;color:#e3f3f7;margin:0 0 16px}
+.brief8 .last8{margin:12px 0 0;font-size:14px}
+.brief8 button,html[data-theme=dark] .brief8 button{background:#a4f0dc;color:#103c3e;border:0;min-height:46px}
+.brief8 button:hover{background:#c2f9e9}
+.brief8 button:focus-visible{outline-color:white}
+.brief8.urgent8 .kicker{color:#ffce7a}
+.flightAlert,html[data-theme=dark] .flightAlert{display:block;width:100%;margin:-4px 0 12px;line-height:1.35;color:var(--amber);background:var(--pro-surface);border:1px solid var(--line)}
+.warn8{color:var(--amber)}
+.fUnit+.fUnit,.fLink+.fLink,.group .fUnit+button,.group button+.fUnit{border-top:1px solid var(--line)}
+.fUnit{scroll-margin-top:80px}
+.fUnit>summary,.fLink,.ck8{display:flex;align-items:center;padding:16px;gap:12px;line-height:1.4;font-weight:650;min-height:58px}
+.fUnit>summary{list-style:none;color:var(--ink)}
+.fUnit>summary::-webkit-details-marker{display:none}
+.fUnit>summary:after{content:'+';margin-left:auto;color:var(--teal);font-size:21px;font-weight:500}
+.fUnit[open]>summary:after{content:'−'}
+.fUnit>summary:focus-visible,.fLink:focus-visible{outline-offset:-3px}
+.fUnit[open]>summary,.fUnit>summary:hover,.fLink:hover,.pilotBar button:hover{background:var(--pro-subtle)}
+.fNumber{display:grid;place-items:center;border:1px solid var(--line);color:var(--teal);min-width:31px;height:31px;flex:none;border-radius:50%;font-size:14px}
+.fLink{justify-content:space-between;text-decoration:none;color:var(--teal)}
+.unitBody{padding:16px;line-height:1.55}
+.unitBody>p:first-child{margin-top:0}
+.unitBody>p:last-child{margin-bottom:0}
+.unitBody ul{padding-left:20px;margin-block:10px 14px}
+.unitBody li+li{margin-top:10px}
+.unitBody .row a{font-size:14px;display:flex;align-items:center;min-height:44px}
+.unitBody .nightFig{width:100%;padding:0;overflow:hidden}
+.nightFig svg{display:block;width:100%;height:auto}
+.nightFig small{display:block;padding:6px}
+.recall8{padding:13px;background:var(--pro-subtle);border-radius:10px;margin-bottom:12px}
+.recall8 summary{color:var(--teal);font-weight:650}
+.recall8 p{margin:10px 0 0}
+.timePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.timePair input,#edit8 input,#edit8 select,#edit8 textarea{width:100%;min-width:0;max-width:100%;border:1px solid var(--line);background:var(--pro-surface);color:var(--ink);padding:10px;font:inherit;font-size:16px;border-radius:8px;min-height:48px}
+#intervals{margin-top:12px;display:block;white-space:pre-line;color:var(--teal);font-weight:650}
+.ck8{align-items:flex-start;font-weight:400;cursor:pointer;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.ck8 strong{display:block;margin-bottom:4px}
+.ck8 input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--teal);margin:0}
+#edit8{width:min(94vw,460px);background:var(--pro-surface);max-height:88dvh;overscroll-behavior:contain}
+#edit8 .row button{flex:1 1 auto}
+#edit8 .stack{gap:15px}
+#edit8 #delete8,#error8{color:var(--bad)}
+#error8:empty,#pilotMessage:empty{display:none}
+#pilotMessage{margin-bottom:12px;font-weight:650;color:var(--teal)}
+#study7 .config{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ .pilotBar{padding:8px 0;margin-bottom:9px}
+ .pilotBar button{flex-direction:column;text-align:center;font-size:14px;padding:5px;gap:7px}
+ .pilotBar small{display:none}
+ .pilotBar .glyph{width:22px;height:22px}
+ .flightHead{gap:10px;margin-bottom:10px}
+ .flightHead h1{font-size:clamp(23px,6.4vw,29px)}
+ .brief8{padding:19px}
+ .fUnit>summary,.fLink{padding:13px;gap:10px;font-size:15px}
+ .unitBody{padding:14px}
+ .flightGrid .unit+.unit,.brief8+.unit{margin-top:8px}
+ .flightGrid{gap:8px}
+ #edit8{padding:16px}
+}
+@media(max-width:390px){.pilotBar button{font-size:13px}.timePair{grid-template-columns:1fr}.flightHead{gap:8px}.flightHead .jumpLink{padding-right:7px}}

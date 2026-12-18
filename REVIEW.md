@@ -1,4 +1,60 @@
-# Part 107 instructor-style review
+# Pilot tools review · Version 8.0
+
+December 17, 2026. Added 30 practice questions and eight lessons to the previous 610 questions and 120 lessons. Retained the original question and lesson identifiers, including both reserved exams. The declarations filter now includes 14 questions. The training tools provide independent practice. Only a qualifying test or training counts for FAA knowledge recency.
+
+## New material and checks
+
+- [Night rule](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.29), [FAA authorizations](https://www.faa.gov/uas/commercial_operators/part_107_airspace_authorizations), [AIM chapter 8](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap8_section_1.html) and [AC 107-2A](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf) inform the new night material. Check actual conditions, equipment, access and authorizations before flight.
+- [Knowledge recency](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-C/section-107.65), [training scope](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-C/section-107.73), [FAA training paths](https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot) and [registration](https://www.faa.gov/uas/getting_started/register_drone) support the refresher. The assessment mix is an instructional choice, independent of the FAA course format.
+- Automated checks exercised 1,920 answer paths, all lesson links, both reserved forms and 100 mixed exams. Verified 150 mixed recurrent assessments, month ends, leap dates, local time arithmetic, reminder generation, backup validation and separation of scores from pilot records. These checks do not replace an independent aviation instructor review.
+
+| Key | New lesson | Practice items |
+|---|---|---:|
+| 0:31 | Pilot currency and certificate dates | 9 |
+| 0:32 | Recurrent training and lapsed currency | 6 |
+| 0:33 | Returning pilots and rule changes | 6 |
+| 0:34 | Recurrent review: planning through landing | 9 |
+| 4:26 | Night flight eligibility and airspace | 5 |
+| 4:27 | Twilight and anti-collision lighting | 11 |
+| 4:28 | Seeing traffic after dark | 9 |
+| 4:29 | Night hazards and emergency recovery | 3 |
+
+| New item | Reference | Lesson keys |
+|---:|---|---|
+| 611 | 107.29 | 4:26, 0:9 |
+| 612 | 107.41 | 4:26, 1:10 |
+| 613 | 107.29 | 4:27, 0:9 |
+| 614 | 107.29 | 4:27, 0:9 |
+| 615 | 107.110 | 4:27, 0:19 |
+| 616 | 107.51 | 4:27, 2:3 |
+| 617 | 107.31 | 4:28, 0:7 |
+| 618 | FAA PHAK ch. 17 | 4:28, 4:20 |
+| 619 | FAA PHAK ch. 17 | 4:28, 4:13 |
+| 620 | AC 107-2A | 4:29, 4:6 |
+| 621 | 107.29 | 4:29, 0:9 |
+| 622 | 107.49 | 4:29, 4:0 |
+| 623 | 107.39 | 4:26, 0:20 |
+| 624 | 107.29 | 4:27, 0:9 |
+| 625 | 107.29 | 4:26, 0:9 |
+| 626 | FAA PHAK ch. 17 | 4:28, 4:20 |
+| 627 | 107.65 | 0:31, 0:1 |
+| 628 | 107.65 | 0:31, 0:23 |
+| 629 | 107.65 | 0:31, 0:23 |
+| 630 | 107.65 | 0:31, 0:23 |
+| 631 | 107.65 | 0:32, 0:31 |
+| 632 | 107.65 | 0:32 |
+| 633 | FAA recurrent training | 0:32 |
+| 634 | 107.65 | 0:32, 0:31 |
+| 635 | 48.100 | 0:31, 0:3 |
+| 636 | FAA recurrent training | 0:32, 0:1 |
+| 637 | 107.115 | 0:33, 0:29 |
+| 638 | 89.110 | 0:33, 0:25 |
+| 639 | 107.49 | 0:34, 4:8 |
+| 640 | 107.15 | 0:34, 4:1 |
+
+## Previous review archive
+
+### Part 107 instructor-style review
 
 December 17, 2026 · Version 7.1 · [Open the course](https://wdmarshall-gif.github.io/FAA-part-107/) · [Previous review](https://github.com/wdmarshall-gif/FAA-part-107/blob/6eaef19427085127ea7cdb28d894363bd0ab3dd1/REVIEW.md)
 
