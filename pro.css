@@ -66,11 +66,6 @@ button.jumpLink:hover{text-decoration:underline}
 .runway button#mainAction{background:#9af0d6;color:#093c39;border:0;min-height:46px}
 .runway button#mainAction:hover{background:#b4ffe8}
 .runway button.alt7{background:#12334885;color:white;border:1px solid #ffffff70;min-height:46px}
-.readout,.runway button.readout,html[data-theme=dark] .runway button.readout{display:grid;grid-template-columns:repeat(3,1fr);width:100%;padding:16px 0;background:var(--pro-surface);border-radius:0;border:none;line-height:1.3;color:var(--muted);font-size:14px;font-weight:500}
-.readout span+span{border-left:1px solid var(--line)}
-.readout b{display:block;font-size:24px;color:var(--navy);letter-spacing:-.5px;line-height:1.2;margin-bottom:4px;font-variant-numeric:tabular-nums}
-.readout small{font-size:17px;color:var(--muted);font-weight:500}
-.readout:hover b{color:var(--teal)}
 .group{background:var(--pro-surface);border-radius:15px;overflow:hidden;border:1px solid var(--line);box-shadow:0 2px 9px #142e4205}
 .group .pro-list{margin:0;display:block}
 .group button.task,.group .pro-list-button,.group .line7,.deck7 summary{display:flex;align-items:center;gap:13px;padding:14px 16px;text-align:left;width:100%;border:0;border-radius:0;font-size:16px;line-height:1.35;min-height:76px;overflow-wrap:anywhere}
@@ -116,8 +111,6 @@ button.jumpLink:hover{text-decoration:underline}
  .intro:after{background:linear-gradient(100deg,#092b41 5%,#0b3348ed 49%,#0c374789)}
  .intro .row{gap:8px}.intro button{font-size:14px;padding:10px 12px}
  .runway{margin-bottom:10px;border-radius:16px}
- .runway button.readout,html[data-theme=dark] .runway button.readout{font-size:12px;padding:14px 0}
- .readout b{font-size:21px}.readout small{font-size:15px}
  .unitTitle h2{font-size:18px}
  .group button.task,.group .pro-list-button,.deck7 summary{min-height:68px;font-size:15px;padding-block:13px}
  .group button.task,.deck7 summary{padding-inline:12px;gap:10px}
@@ -154,21 +147,16 @@ button.jumpLink:hover{text-decoration:underline}
  .task .glyph,.ordinal{width:36px;height:36px}
 }
 @media(max-width:360px){
- .runway button.readout span{padding-inline:4px}
  #navPanel .navgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 
 /* Pilot tools */
-.pilotBar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pro-surface);border:1px solid var(--line);border-radius:15px;padding:12px 0;margin:0 0 14px;overflow:hidden}
-.pilotBar button{display:flex;align-items:center;justify-content:center;text-align:left;gap:12px;line-height:1.3;border:0;background:transparent;padding:6px 10px;border-radius:0;color:var(--navy)}
-.pilotBar button+button{border-left:1px solid var(--line)}
-.pilotBar button:focus-visible{outline-offset:-3px}
-.pilotBar small,.fLink small,.fUnit summary small{display:block;font-size:13px;font-weight:450;margin-top:2px;color:var(--muted)}
-.pilotBar .glyph,.fUnit .glyph{width:25px;height:25px;color:var(--teal)}
+.fLink small,.fUnit summary small{display:block;font-size:13px;font-weight:450;margin-top:2px;color:var(--muted)}
+.fUnit .glyph{width:25px;height:25px;color:var(--teal)}
 .flightHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
 .flightHead h1{margin:0;font-size:clamp(26px,4vw,34px)}
 .flightHead .jumpLink{padding:0 11px 0 0;border-right:1px solid var(--line);border-radius:0}
-.flightGrid a,.flightGrid button,.flightGrid p,.flightGrid label,.flightGrid output,.pilotBar button,.flightAlert,.unitBody,.group .task .warn8{overflow-wrap:anywhere}
+.flightGrid a,.flightGrid button,.flightGrid p,.flightGrid label,.flightGrid output,.flightAlert,.unitBody,.group .task .warn8{overflow-wrap:anywhere}
 .flightGrid .unit+.unit,.brief8+.unit{margin-top:13px}
 .flightGrid .unitTitle h2{line-height:1.24}
 .brief8{background:linear-gradient(114deg,#0c2d46,#075955);color:white;border-radius:17px;position:relative;overflow:hidden;padding:24px;isolation:isolate}
@@ -193,7 +181,7 @@ button.jumpLink:hover{text-decoration:underline}
 .fUnit>summary:after{content:'+';margin-left:auto;color:var(--teal);font-size:21px;font-weight:500}
 .fUnit[open]>summary:after{content:'−'}
 .fUnit>summary:focus-visible,.fLink:focus-visible{outline-offset:-3px}
-.fUnit[open]>summary,.fUnit>summary:hover,.fLink:hover,.pilotBar button:hover{background:var(--pro-subtle)}
+.fUnit[open]>summary,.fUnit>summary:hover,.fLink:hover{background:var(--pro-subtle)}
 .fNumber{display:grid;place-items:center;border:1px solid var(--line);color:var(--teal);min-width:31px;height:31px;flex:none;border-radius:50%;font-size:14px}
 .fLink{justify-content:space-between;text-decoration:none;color:var(--teal)}
 .unitBody{padding:16px;line-height:1.55}
@@ -222,10 +210,6 @@ button.jumpLink:hover{text-decoration:underline}
 #pilotMessage{margin-bottom:12px;font-weight:650;color:var(--teal)}
 #study7 .config{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){
- .pilotBar{padding:8px 0;margin-bottom:9px}
- .pilotBar button{flex-direction:column;text-align:center;font-size:14px;padding:5px;gap:7px}
- .pilotBar small{display:none}
- .pilotBar .glyph{width:22px;height:22px}
  .flightHead{gap:10px;margin-bottom:10px}
  .flightHead h1{font-size:clamp(23px,6.4vw,29px)}
  .brief8{padding:19px}
@@ -236,3 +220,93 @@ button.jumpLink:hover{text-decoration:underline}
  #edit8{padding:16px}
 }
 @media(max-width:390px){.pilotBar button{font-size:13px}.timePair{grid-template-columns:1fr}.flightHead{gap:8px}.flightHead .jumpLink{padding-right:7px}}
+/* Study and pilot homes */
+header>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px}
+header #pwa-status{font-size:12px;line-height:1.3;margin:0}
+header #pwa-status[data-ready]{display:flex;align-items:center;gap:6px;color:#c0e1df}
+header #pwa-status[data-ready]::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#91eccd}
+.home9 .runway{margin-bottom:14px}
+.home9 .intro{padding:clamp(24px,3vw,35px)}
+.home9 .intro h1{line-height:1.12;letter-spacing:-.035em;overflow-wrap:anywhere}
+.home9 .intro p{max-width:48ch;margin-bottom:18px}
+.home9 .intro .kicker{margin-bottom:11px}
+.home9 .intro .row button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.home9 .intro .row .alt7{background:#102f4170;color:#fff;border:1px solid #ffffff75}
+.home9 .intro .row .alt7:hover{background:#ffffff20}
+.metrics9,.short9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metrics9{background:var(--pro-surface);padding:12px 0}
+.home9 .metrics9 button,.home9 .short9 button{color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;line-height:1.25;font-weight:500;text-align:center;border:0;border-radius:0;background:transparent;padding:4px;min-height:48px}
+.home9 .metrics9 button+button,.home9 .short9 button+button{border-left:1px solid var(--line)}
+.metrics9 b{font-size:23px;color:var(--navy);line-height:1.06;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.layout9{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;gap:14px 24px;align-items:start}
+.layout9>.unit{grid-column:1;grid-row:1/3}
+.layout9>.unit .task{min-height:78px}
+.layout9 .task strong{font-weight:670}
+.home9 .short9{background:var(--pro-surface);border-radius:15px;overflow:hidden;padding:13px 0;box-shadow:0 2px 9px #142e4205}
+.home9 .short9 button{color:var(--navy);font-weight:680;font-size:15px;gap:8px;justify-content:flex-start}
+.short9 small{display:block;color:var(--muted);font-size:12px;font-weight:450;margin-top:4px}
+.short9 .glyph{color:var(--teal);width:24px;height:24px}
+.short9 button:focus-visible{outline-offset:-3px}
+.layout9>.quick9 h2{font-size:20px;line-height:44px;margin:0 0 4px}
+.homeLinks9{border-top:1px solid var(--line);display:grid}
+.home9 .homeLinks9 button.task{padding:10px 4px;border:0;background:transparent;display:flex;align-items:center;gap:12px;color:var(--navy);text-align:left;font-size:15px;min-height:69px;line-height:1.35}
+.homeLinks9 .task .glyph{width:25px;height:25px;background:transparent;padding:1px;border-radius:0}
+.home9 .homeLinks9 .task small{margin-top:2px}
+.home9 .metrics9 button:hover b,.home9 .short9 button:hover,.home9 button.task:hover strong{color:var(--teal)}
+.home9 .short9 button:hover,.home9 button.task:hover,.home9 .metrics9 button:hover{background:var(--pro-subtle)}
+.home9 .end7{font-size:12px;border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+.home9 .end7 .jumpLink{font-size:13px}
+.pilotTitle9 h1{font-size:clamp(24px,3.2vw,34px)}
+.pilotTitle9 .jumpLink{white-space:normal}
+.flightGrid .brief8 .pilotLink9{background:transparent;color:#fff;border:1px solid #ffffff85}
+.group .resume9{background:var(--pro-subtle)}
+@media (max-width:970px){
+ header>div:first-child{flex-direction:column;align-items:flex-start}
+ .short9 small{display:none}
+}
+@media(max-width:760px){
+ header{padding:max(6px,env(safe-area-inset-top)) 15px 6px;min-height:56px}
+ header>div:first-child{flex-direction:row;align-items:center;gap:2px 12px}
+ header #pwa-status{font-size:11px}
+ .layout9{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+ .layout9>.quick9 h2{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+ .layout9>.unit .task{min-height:66px;padding:12px 14px}
+ .home9 .runway{margin-bottom:10px}
+ .home9 .intro{padding:20px 18px}
+ .home9 .intro h1{font-size:clamp(25px,7vw,32px);max-width:100%;margin-bottom:8px}
+ .home9 .intro p{font-size:15px;line-height:1.4;margin-bottom:16px}
+ .home9 .intro .kicker{font-size:11px;margin-bottom:10px}
+ .home9 .intro .row button{min-height:44px;font-size:14px;padding:10px 12px;gap:6px}
+ .home9 .metrics9{padding:10px 0}
+ .home9 .metrics9 button{font-size:12px;padding:3px;min-height:46px;text-wrap:balance}
+ .home9 .metrics9 b{font-size:20px}
+ .home9 .short9{padding:10px 0;border-radius:14px}
+ .home9 .short9 button{font-size:14px;gap:7px;padding:4px 2px;justify-content:center}
+ .home9 .short9 .glyph{width:23px;height:23px}
+ .home9 .homeLinks9{margin:3px 2px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:4px}
+ .home9 .homeLinks9 button.task{font-size:14px;gap:7px;align-items:flex-start;padding:11px 0 6px}
+ .homeLinks9 button.task .glyph{width:20px;height:20px}
+ .homeLinks9 button.task span:last-child{display:none}
+ .homeLinks9 .task small{font-size:12px;line-height:1.45}
+ .home9 .end7{margin-top:4px}
+ .home9 .end7 .jumpLink{font-size:12px}
+ .pilotTitle9{margin:0 0 10px}
+}
+@media(max-width:385px){
+ .home9 .intro{padding:18px 15px}
+ .home9 .intro .row button{font-size:13px;padding-inline:9px}
+ .home9 .short9 button{font-size:13px}
+ .home9 .homeLinks9{grid-template-columns:1fr;gap:0}
+ .home9 .homeLinks9 button.task{align-items:center;gap:12px;padding:9px 3px;min-height:60px}
+ .homeLinks9 button.task span:last-child{display:block}
+}
+@media(max-width:350px){
+ .home9 .intro .row button{flex:1 1 100%}
+ .home9 .metrics9 button{font-size:12px}
+ header>div:first-child{flex-direction:column;align-items:flex-start}
+}
+html[data-font=xlarge] .home9 .layout9 button{font-size:17px}
+html[data-font=xlarge] .home9 :is(.task small,.metrics9 button){font-size:14px}
+html[data-font=xlarge] .home9 .intro :is(button,p){font-size:18px}
+html[data-font=large] .home9 .layout9 button{font-size:16px}
+html[data-font=large] .home9 .intro :is(button,p){font-size:17px}
