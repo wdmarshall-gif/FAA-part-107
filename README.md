@@ -1,8 +1,12 @@
 # Remote Pilot Prep — FAA Part 107 Study Course
 
-Free, independent, offline-capable preparation for the FAA Remote Pilot knowledge test. Version 7.0 contains 580 questions (450 regular questions and two disjoint 65-item reserved mock exams), 116 lessons linked to questions, 17 ACS task groups, a balanced 25-question diagnostic, guided study plans, smart review, confidence, 72 glossary terms, notes and bookmarks, chart & weather drills, interactive airspace and traffic trainers, weather diagrams and seven multi-step mission scenarios, quick reference sheets, a four-function practice calculator, and user-controlled progress export/import.
+Free, independent, offline-capable preparation for the FAA Remote Pilot knowledge test. Version 7.1 contains 610 questions (480 regular questions and two disjoint 65-item reserved mock exams), 120 lessons linked to questions, 17 ACS task groups, a balanced 25-question diagnostic, guided study plans, smart review, confidence, 74 glossary terms, notes and bookmarks, chart & weather drills, interactive airspace and traffic trainers, weather diagrams and seven multi-step mission scenarios, quick reference sheets, a four-function practice calculator, and user-controlled progress export/import.
 
 The course is not an official FAA product and is not a guarantee of passage. Questions use original scenarios and adapted public sample concepts, not confidential test material. Historical charts and illustrative diagrams are for test practice, not navigation. The 2025 PSI bulletin specifies 60 scored and five validation items, 120 minutes, and a 70% passing score; the app follows that published format. Sources and task-level curriculum mapping were reviewed December 17, 2026. The [item review log](REVIEW.md) describes the AI-assisted review and verification limits. Independent instructor verification of every item remains recommended.
+
+## Focused study
+
+In Practice → Study, use the Topic selector for Commonly missed topics or Declarations of compliance. These exclude reserved exam questions. The Missed button uses only your own answer history.
 
 ## Hosting and offline use
 
